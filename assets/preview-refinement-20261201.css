@@ -160,3 +160,66 @@
   .site-header .brand-exact>img{width:145px!important}
   .site-header .brand-exact .brand-tagline{display:none!important}
 }
+
+/* v5: explicit horizontal header identity wrapper. Prevents tagline dropping
+   underneath the logo even when brand link styles are overridden elsewhere. */
+.site-header .header-inner.wrap>.aj-header-identity{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  align-self:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(8px,1.1vw,14px)!important;
+  max-width:47vw!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.site-header .aj-header-identity>.brand-exact{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:clamp(146px,13vw,178px)!important;
+  max-width:none!important;
+  margin:0 -13px 0 0!important;
+  padding:0!important;
+  height:auto!important;
+  line-height:0!important;
+}
+.site-header .aj-header-identity>.brand-exact>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+.site-header .aj-header-identity>.brand-tagline{
+  display:block!important;
+  flex:0 1 auto!important;
+  margin:0!important;
+  padding:2px 0 2px 12px!important;
+  border-left:1px solid rgba(67,111,78,.34)!important;
+  color:#4f6e57!important;
+  font:italic 400 clamp(11px,.97vw,13px)/1.25 Georgia,"Times New Roman",serif!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+}
+@media(max-width:1150px){
+  .site-header .aj-header-identity>.brand-exact{width:clamp(144px,14vw,166px)!important}
+  .site-header .aj-header-identity>.brand-tagline{font-size:11.5px!important}
+}
+@media(max-width:930px){
+  .site-header .header-inner.wrap>.aj-header-identity{max-width:calc(100% - 100px)!important}
+  .site-header .aj-header-identity>.brand-exact{width:155px!important}
+  .site-header .aj-header-identity>.brand-tagline{font-size:12px!important}
+}
+@media(max-width:540px){
+  .site-header .header-inner.wrap>.aj-header-identity{gap:6px!important}
+  .site-header .aj-header-identity>.brand-exact{width:145px!important;margin-right:-12px!important}
+  .site-header .aj-header-identity>.brand-tagline{font-size:11px!important;max-width:110px!important;white-space:normal!important;padding-left:9px!important}
+}
+@media(max-width:380px){
+  .site-header .aj-header-identity>.brand-tagline{display:none!important}
+}
