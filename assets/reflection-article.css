@@ -42,3 +42,16 @@ body.reflection-article .story-finale blockquote{border:0;padding:0;margin:0 0 1
 body.reflection-article .story-finale p{margin:0}
 @media(max-width:790px){body.reflection-article .hero{padding:46px 0 40px!important}body.reflection-article .article-grid{padding-top:22px}}
 @media(max-width:540px){body.reflection-article .site-header .header-inner{gap:11px;padding:12px 0}body.reflection-article .brand{width:200px}body.reflection-article .nav{justify-content:center;gap:12px 18px}body.reflection-article .nav a{font-size:13px}body.reflection-article .article-grid{padding-left:20px;padding-right:20px}body.reflection-article .story-finale{padding:25px}}
+
+/* Preview brand and serif navigation — harmonized with the main site's header. */
+body.reflection-article .site-header{background:rgba(255,252,246,.96)!important}
+body.reflection-article .site-header .header-inner{max-width:none!important;min-height:78px!important;padding:5px clamp(16px,3.4vw,64px)!important;gap:clamp(18px,2vw,32px)!important}
+body.reflection-article .site-header .brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;width:clamp(154px,13vw,190px)!important;min-width:0!important;text-decoration:none!important}
+body.reflection-article .site-header .brand img{width:100%!important;height:auto!important;display:block!important}
+body.reflection-article .site-header .brand-tagline{display:block!important;margin:-6px 0 0!important;font:italic 400 clamp(10px,.91vw,12px)/1.12 Georgia,"Times New Roman",serif!important;color:#526f56!important;text-align:center!important;white-space:nowrap!important}
+body.reflection-article .site-header .nav{margin-left:auto!important;display:flex!important;justify-content:flex-end!important;gap:clamp(10px,1.35vw,21px)!important}
+body.reflection-article .site-header .nav a{display:inline-flex!important;align-items:center!important;min-height:39px!important;padding:9px 5px 7px!important;margin:0!important;color:#485d4c!important;font:500 clamp(14px,1.1vw,16px)/1.3 Georgia,"Times New Roman",serif!important;border-bottom:2px solid transparent!important;text-decoration:none!important;white-space:nowrap}
+body.reflection-article .site-header .nav a:hover,body.reflection-article .site-header .nav a[aria-current="page"]{color:#294a36!important;border-bottom-color:#355d40!important}
+body.reflection-article .site-header .nav a[aria-current="page"]{font-weight:700!important}
+@media(max-width:790px){body.reflection-article .site-header .brand{width:150px!important}body.reflection-article .site-header .header-inner{gap:8px!important;padding:10px 16px!important}body.reflection-article .site-header .nav{gap:8px!important}body.reflection-article .site-header .nav a{font-size:13px!important}}
+@media(max-width:540px){body.reflection-article .site-header .header-inner{flex-direction:column!important;gap:6px!important}body.reflection-article .site-header .nav{margin-left:0!important;justify-content:center!important;flex-wrap:wrap!important}body.reflection-article .site-header .nav a{min-height:34px!important;font-size:12px!important;padding:6px 3px!important}}
