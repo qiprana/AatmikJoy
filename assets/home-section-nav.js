@@ -1,17 +1,82 @@
-/* Accessible quick section navigation for AatmikJoy home.
-   No hash router changes; works independently of current route. */
-(function(){
+/* AatmikJoy homepage section rail: view-aware, keyboard-friendly and mobile-expandable.
+   Never changes the site's hash router; each button targets an existing section heading. */
+(function () {
   "use strict";
-  function start(){
-    document.querySelectorAll('#page-home [data-home-section]').forEach(function(button){
-      button.addEventListener('click',function(){
-        var target=document.getElementById(button.getAttribute('data-home-section'));
-        if(!target)return;
-        var top=target.getBoundingClientRect().top+window.scrollY-104;
-        window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      });
+  function init() {
+    const home = document.getElementById("page-home");
+    const rail = home && home.querySelector(".aj-home-quicknav");
+    const hero = home && home.querySelector(".home-v8-hero");
+    if (!home || !rail || !hero) return;
+    const toggle = rail.querySelector(".aj-home-nav-toggle");
+    const buttons = Array.from(rail.querySelectorAll("[data-home-section]"));
+    const items = buttons.map(button => {
+      const heading = document.getElementById(button.dataset.homeSection);
+      return heading && {button, heading, section: heading.closest(".aj-home-chapter")};
+    }).filter(Boolean);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafPending = false;
+    let userScrollLock = 0;
+    const close = () => {
+      rail.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+    function isHomeVisible() {
+      return !home.hidden && window.getComputedStyle(home).display !== "none";
+    }
+    function refresh() {
+      rafPending = false;
+      const visible = isHomeVisible() && hero.getBoundingClientRect().bottom < window.innerHeight * 0.72;
+      rail.classList.toggle("is-visible", visible);
+      if (!visible) { close(); return; }
+      const guideline = 136;
+      let active = items[0];
+      for (const item of items) {
+        if (item.section && item.section.getBoundingClientRect().top <= guideline) active = item;
+      }
+      if (Date.now() >= userScrollLock) {
+        items.forEach(item => {
+          const current = item === active;
+          item.button.classList.toggle("is-current", current);
+          if (current) item.button.setAttribute("aria-current", "location");
+          else item.button.removeAttribute("aria-current");
+        });
+      }
+    }
+    function scheduleRefresh() {
+      if (!rafPending) { rafPending = true; requestAnimationFrame(refresh); }
+    }
+    toggle.addEventListener("click", () => {
+      const open = !rail.classList.contains("is-open");
+      rail.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) rail.querySelector(".aj-home-quicknav-links button")?.focus({preventScroll:true});
     });
+    items.forEach(item => item.button.addEventListener("click", () => {
+      const top = item.section.getBoundingClientRect().top + window.scrollY - 90;
+      items.forEach(other => {
+        other.button.classList.toggle("is-current", other === item);
+        if (other === item) other.button.setAttribute("aria-current","location");
+        else other.button.removeAttribute("aria-current");
+      });
+      close();
+      userScrollLock = Date.now() + (reducedMotion.matches ? 0 : 1100);
+      window.scrollTo({top:Math.max(0, top), behavior:reducedMotion.matches?"instant":"smooth"});
+    }));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && rail.classList.contains("is-open")) {
+        close();
+        toggle.focus();
+      }
+    });
+    document.addEventListener("pointerdown", event => {
+      if (rail.classList.contains("is-open") && !rail.contains(event.target)) close();
+    });
+    window.addEventListener("scroll",scheduleRefresh,{passive:true});
+    window.addEventListener("resize",() => { close(); scheduleRefresh(); },{passive:true});
+    window.addEventListener("hashchange", () => { close(); scheduleRefresh(); });
+    window.addEventListener("pageshow",scheduleRefresh);
+    scheduleRefresh();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
 })();
