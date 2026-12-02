@@ -134,6 +134,11 @@
     min-height:0!important;
     height:auto!important;
   }
+  /* Remove legacy mobile scenic-photo padding that created a blank 240-285px gap. */
+  #page-home .home-v8-hero{
+    padding:0!important;
+    margin:0!important;
+  }
   #page-home .home-v8-hero .hero-copy.aj-centered-hero{
     padding:clamp(32px,5vw,43px) 15px clamp(36px,5vw,46px)!important;
     max-width:740px!important;
