@@ -279,3 +279,148 @@
     transition:none!important;
   }
 }
+
+/* Shared visual system: Home and page guides are the same floating control.
+   Keep the Home look, position at the right-hand center on larger screens. */
+#page-home .aj-home-quicknav,
+.aj-section-guide{
+  top:50%!important;
+  bottom:auto!important;
+  right:clamp(14px,2.6vw,42px)!important;
+  left:auto!important;
+  transform:translateY(-50%)!important;
+  width:min(240px,calc(100vw - 28px))!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid rgba(137,166,136,.32)!important;
+  border-radius:15px!important;
+  background:rgba(255,254,250,.97)!important;
+  box-shadow:0 7px 25px rgba(45,72,46,.10)!important;
+  backdrop-filter:blur(12px)!important;
+  overflow:hidden!important;
+}
+.aj-section-guide.is-open{
+  width:min(240px,calc(100vw - 28px))!important;
+}
+#page-home .aj-home-nav-toggle,
+.aj-section-guide .aj-section-guide-toggle{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:12px!important;
+  row-gap:3px!important;
+  width:100%!important;
+  min-height:63px!important;
+  padding:11px 15px!important;
+  background:transparent!important;
+  color:#345B42!important;
+  text-align:left!important;
+  border:0!important;
+}
+.aj-section-guide .aj-guide-text{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  display:grid!important;
+  grid-template-rows:auto auto!important;
+  row-gap:3px!important;
+}
+.aj-section-guide .aj-guide-eyebrow,
+#page-home .aj-chapter-overline{
+  color:#8A785E!important;
+  font:700 9px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+}
+.aj-section-guide .aj-guide-current,
+#page-home .aj-chapter-current{
+  color:#2E583C!important;
+  font:600 15px/1.2 Georgia,"Times New Roman",serif!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.aj-section-guide .aj-section-guide-toggle svg{
+  grid-column:2!important;
+  grid-row:1 / span 2!important;
+}
+.aj-section-guide .aj-section-guide-inner,
+#page-home .aj-home-quicknav-inner{
+  padding:8px 10px 12px!important;
+  border-top:1px solid rgba(142,178,143,.22)!important;
+  background:#FFFEFA!important;
+  max-height:min(55vh,380px)!important;
+}
+.aj-section-guide .aj-guide-prompt,
+#page-home .aj-home-quicknav-label{
+  margin:0 5px 8px!important;
+  color:#97795B!important;
+  font:700 10px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+}
+.aj-section-guide .aj-section-guide-items{
+  gap:2px!important;
+}
+.aj-section-guide .aj-section-guide-items button,
+#page-home .aj-home-quicknav-links button{
+  min-height:40px!important;
+  padding:8px 9px!important;
+  border-radius:8px!important;
+  font:400 14px/1.36 Georgia,"Times New Roman",serif!important;
+  color:#53705A!important;
+  box-shadow:none!important;
+}
+.aj-section-guide .aj-section-guide-items button.is-current,
+.aj-section-guide .aj-section-guide-items button:hover,
+#page-home .aj-home-quicknav-links button.is-current,
+#page-home .aj-home-quicknav-links button:hover{
+  color:#28513A!important;
+  background:#EEF6E9!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+}
+#page-connect .aj-consultations-intro p.aj-consultation-invitation{
+  margin:0 0 12px!important;
+  font:italic 400 clamp(19px,1.9vw,25px)/1.42 Georgia,serif!important;
+  color:#A87451!important;
+}
+#page-connect .aj-consultations-intro p:not(.eyebrow):not(.aj-consultation-status):not(.aj-consultation-invitation){
+  margin:0 0 13px!important;
+  line-height:1.62!important;
+}
+#page-connect .aj-consultations-questions>p{
+  margin-bottom:13px!important;
+}
+#page-connect .aj-consultations-questions>div{
+  padding:16px 0!important;
+}
+#page-connect .aj-consultations-questions>div h3{
+  margin:0 0 4px!important;
+}
+/* A floating control at screen center would obstruct mobile reading;
+   keep the identical appearance, but dock it at the lower-right on phones. */
+@media(max-width:660px){
+  #page-home .aj-home-quicknav,
+  .aj-section-guide{
+    top:auto!important;
+    bottom:12px!important;
+    right:12px!important;
+    transform:none!important;
+    width:min(216px,calc(100vw - 24px))!important;
+    border-radius:13px!important;
+  }
+  .aj-section-guide.is-open{width:min(216px,calc(100vw - 24px))!important}
+  #page-home .aj-home-nav-toggle,
+  .aj-section-guide .aj-section-guide-toggle{
+    min-height:55px!important;
+    padding:8px 12px!important;
+  }
+  #page-home .aj-chapter-current,
+  .aj-section-guide .aj-guide-current{
+    font-size:14px!important;
+  }
+  .aj-section-guide .aj-section-guide-items button,
+  #page-home .aj-home-quicknav-links button{
+    min-height:43px!important;
+  }
+}
