@@ -59,7 +59,9 @@
       if (open) rail.querySelector(".aj-home-quicknav-links button.is-current")?.focus({preventScroll:true});
     });
     items.forEach(item => item.button.addEventListener("click", () => {
-      const top = item.section.getBoundingClientRect().top + window.scrollY - 90;
+      const header = document.querySelector(".site-header");
+      const offset = window.innerWidth <= 930 && header ? Math.ceil(header.getBoundingClientRect().height) + 9 : 90;
+      const top = item.section.getBoundingClientRect().top + window.scrollY - offset;
       setCurrent(item);
       close();
       userScrollLock = Date.now() + (reducedMotion.matches ? 0 : 1100);
