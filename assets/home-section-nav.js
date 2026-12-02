@@ -8,6 +8,8 @@
     const hero = home && home.querySelector(".home-v8-hero");
     if (!home || !rail || !hero) return;
     const toggle = rail.querySelector(".aj-home-nav-toggle");
+    const chapterTitle = rail.querySelector(".aj-chapter-current");
+    const chapterCount = rail.querySelector(".aj-chapter-count");
     const buttons = Array.from(rail.querySelectorAll("[data-home-section]"));
     const items = buttons.map(button => {
       const heading = document.getElementById(button.dataset.homeSection);
@@ -16,6 +18,18 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafPending = false;
     let userScrollLock = 0;
+    function setCurrent(item) {
+      if (!item) return;
+      const index = items.indexOf(item);
+      const label = item.button.querySelector("span:last-child")?.textContent || item.button.textContent.trim();
+      if (chapterTitle) chapterTitle.textContent = label;
+      if (chapterCount) chapterCount.textContent = String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
+      items.forEach(entry => {
+        const current = entry === item;
+        entry.button.classList.toggle("is-current",current);
+        if(current) entry.button.setAttribute("aria-current","location"); else entry.button.removeAttribute("aria-current");
+      });
+    }
     const close = () => {
       rail.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
@@ -34,12 +48,7 @@
         if (item.section && item.section.getBoundingClientRect().top <= guideline) active = item;
       }
       if (Date.now() >= userScrollLock) {
-        items.forEach(item => {
-          const current = item === active;
-          item.button.classList.toggle("is-current", current);
-          if (current) item.button.setAttribute("aria-current", "location");
-          else item.button.removeAttribute("aria-current");
-        });
+        setCurrent(active);
       }
     }
     function scheduleRefresh() {
@@ -49,15 +58,11 @@
       const open = !rail.classList.contains("is-open");
       rail.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      if (open) rail.querySelector(".aj-home-quicknav-links button")?.focus({preventScroll:true});
+      if (open) rail.querySelector(".aj-home-quicknav-links button.is-current")?.focus({preventScroll:true});
     });
     items.forEach(item => item.button.addEventListener("click", () => {
       const top = item.section.getBoundingClientRect().top + window.scrollY - 90;
-      items.forEach(other => {
-        other.button.classList.toggle("is-current", other === item);
-        if (other === item) other.button.setAttribute("aria-current","location");
-        else other.button.removeAttribute("aria-current");
-      });
+      setCurrent(item);
       close();
       userScrollLock = Date.now() + (reducedMotion.matches ? 0 : 1100);
       window.scrollTo({top:Math.max(0, top), behavior:reducedMotion.matches?"instant":"smooth"});
