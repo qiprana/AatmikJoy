@@ -174,3 +174,85 @@ body.reflection-article .hero .breadcrumb{
  #page-vedini .aj-hero-subtitle,#page-join .aj-hero-subtitle,
  body.reflection-article .aj-hero-subtitle{font-size:19px!important}
 }
+
+
+/* Refined descriptive third line — follows the supporting gold subtitle.
+   Page headings remain compact; keep this distinctly quieter than title/subtitle. */
+#page-home .aj-hero-description,
+#page-explore .aj-intro-description,
+#page-reflections .aj-intro-description,
+#page-connect .aj-intro-description,
+#page-products .aj-intro-description,
+#page-today .aj-page-description,
+#page-swaadhaya .aj-page-description,
+#page-bitbybit .aj-page-description,
+#page-vedini .aj-page-description,
+#page-join .aj-page-description,
+body.reflection-article .hero .deck{
+  display:block!important;
+  max-width:760px!important;
+  margin:0 auto 15px!important;
+  color:#405A46!important;
+  font:italic 400 clamp(16px,1.44vw,19px)/1.55 Georgia,"Times New Roman",serif!important;
+  text-align:center!important;
+  text-wrap:balance;
+}
+#page-home .aj-hero-description{
+  max-width:710px!important;
+  margin:0 auto 14px!important;
+}
+#page-home .home-v8-hero .aj-hero-subtitle{
+  margin:0 auto 8px!important;
+}
+#page-explore>.aj-unified-hero .aj-hero-subtitle,
+#page-reflections>.aj-unified-hero .aj-hero-subtitle,
+#page-connect>.aj-unified-hero .aj-hero-subtitle,
+#page-products>.aj-unified-hero .aj-hero-subtitle,
+#page-today .aj-today-head .aj-hero-subtitle,
+#page-swaadhaya>.subhero .aj-hero-subtitle,
+#page-bitbybit>.subhero .aj-hero-subtitle,
+#page-vedini>.subhero .aj-hero-subtitle,
+#page-join>.subhero .aj-hero-subtitle,
+body.reflection-article .hero .aj-hero-subtitle{
+  margin:0 auto 9px!important;
+}
+#page-explore>.aj-unified-hero .aj-intro-description,
+#page-reflections>.aj-unified-hero .aj-intro-description,
+#page-connect>.aj-unified-hero .aj-intro-description,
+#page-products>.aj-unified-hero .aj-intro-description{
+  margin:0 auto 15px!important;
+}
+#page-explore>.aj-unified-hero .aj-intro-waves,
+#page-reflections>.aj-unified-hero .aj-intro-waves,
+#page-connect>.aj-unified-hero .aj-intro-waves,
+#page-products>.aj-unified-hero .aj-intro-waves,
+#page-home .aj-home-waves,
+#page-today .aj-today-waves,
+#page-swaadhaya>.subhero .aj-brand-waves,
+#page-bitbybit>.subhero .aj-brand-waves,
+#page-vedini>.subhero .aj-brand-waves,
+#page-join>.subhero .aj-brand-waves,
+body.reflection-article .hero .aj-article-hero-waves{
+  margin:0 auto!important;
+}
+@media(max-width:650px){
+  #page-home .aj-hero-description,
+  #page-explore .aj-intro-description,
+  #page-reflections .aj-intro-description,
+  #page-connect .aj-intro-description,
+  #page-products .aj-intro-description,
+  #page-today .aj-page-description,
+  #page-swaadhaya .aj-page-description,
+  #page-bitbybit .aj-page-description,
+  #page-vedini .aj-page-description,
+  #page-join .aj-page-description,
+  body.reflection-article .hero .deck{
+    font-size:16px!important;
+    line-height:1.5!important;
+    margin-bottom:13px!important;
+  }
+  #page-home .home-v8-hero .hero-copy.aj-centered-hero{
+    padding-top:35px!important;
+    padding-bottom:45px!important;
+  }
+}
