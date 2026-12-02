@@ -1,52 +1,57 @@
-/* AatmikJoy — preview refinement 2026-12-01.
-   Airy, continuous ivory canvas. Sage + peach appear only as interior blooms
-   which dissolve into ivory before chapter edges; NO color-block striping.
-   The chapter index is a lightweight right-edge guide, not a floating card. */
+/* AatmikJoy preview — alternating light sage and peach that blend into ivory.
+   No lines, hard blocks or abrupt boundaries: each chapter's tint reaches its
+   brightest point near the center, then returns to the same ivory base.
+   The slender edge navigation from the previous review remains unchanged. */
 :root{
-  --aj-paper:#FFFEFA;
-  --aj-flow-ivory:#FFFEFA;
-  --aj-flow-sage:#F3F9F0;
-  --aj-railink:#3C6549;
-  --aj-bloom-sage:radial-gradient(ellipse 64% 70% at 78% 50%,rgba(210,237,208,.31) 0%,rgba(232,245,226,.11) 51%,rgba(255,254,250,0) 82%);
-  --aj-bloom-peach:radial-gradient(ellipse 62% 76% at 23% 50%,rgba(255,227,193,.24) 0%,rgba(255,242,224,.09) 54%,rgba(255,254,250,0) 82%);
-  --aj-bloom-edges:linear-gradient(to bottom,#FFFEFA 0%,rgba(255,254,250,0) 19%,rgba(255,254,250,0) 81%,#FFFEFA 100%);
+ --aj-paper:#FFFEFA;
+ --aj-flow-ivory:#FFFEFA;
+ --aj-flow-sage:#EAF5E6;
+ --aj-railink:#3C6549;
+ --aj-wash-sage:
+   linear-gradient(180deg,#FFFEFA 0%,rgba(255,254,250,0) 14%,rgba(255,254,250,0) 86%,#FFFEFA 100%),
+   radial-gradient(ellipse 70% 74% at 78% 50%,rgba(150,209,154,.18),transparent 92%),
+   linear-gradient(180deg,#F6FCF3 0%,#E4F1DF 35%,#DEEDD8 52%,#E9F5E5 77%,#FAFDF8 100%);
+ --aj-wash-peach:
+   linear-gradient(180deg,#FFFEFA 0%,rgba(255,254,250,0) 14%,rgba(255,254,250,0) 86%,#FFFEFA 100%),
+   radial-gradient(ellipse 70% 74% at 24% 48%,rgba(253,191,142,.20),transparent 93%),
+   linear-gradient(180deg,#FFF9F1 0%,#FFEAD5 34%,#FFE4CB 52%,#FFF0E1 78%,#FFFCF7 100%);
 }
 #page-home{
-  background:var(--aj-paper)!important;
-  overflow-x:clip;
+ background:var(--aj-paper)!important;
+ overflow-x:clip;
 }
 #page-home .home-v8-hero::after{
-  background:linear-gradient(to bottom,rgba(255,254,250,0),rgba(255,254,250,.55) 67%,var(--aj-paper) 100%)!important;
+ background:linear-gradient(to bottom,rgba(255,254,250,0),rgba(255,254,250,.55) 67%,var(--aj-paper) 100%)!important;
 }
-#page-home .aj-home-chapter{
-  border:0!important;
-  border-top:0!important;
-  border-bottom:0!important;
-  box-shadow:none!important;
-}
+/* True alternating washes: sage / peach / sage / peach / sage / peach. */
 #page-home .home-v8-intent.aj-home-chapter,
 #page-home .aj-home-everyday.aj-home-chapter,
 #page-home .aj-home-glimpses.aj-home-chapter{
-  background:var(--aj-paper)!important;
+ background:var(--aj-wash-sage)!important;
 }
 #page-home .home-v9-philosophy.aj-home-chapter,
+#page-home .aj-wisdom-panels.aj-home-chapter,
 #page-home .aj-home-begin.aj-home-chapter{
-  background:var(--aj-bloom-edges),var(--aj-bloom-sage),var(--aj-paper)!important;
+ background:var(--aj-wash-peach)!important;
 }
-#page-home .aj-wisdom-panels.aj-home-chapter{
-  background:var(--aj-bloom-edges),var(--aj-bloom-peach),var(--aj-paper)!important;
+#page-home .aj-home-chapter{
+ border:0!important;
+ border-top:0!important;
+ border-bottom:0!important;
+ box-shadow:none!important;
 }
 #page-home .aj-home-chapter .wrap,
 #page-home .home-v9-panel,
 #page-home .home-chapter-note{
-  background:transparent!important;
+ background:transparent!important;
 }
 #page-home .home-v8-intent .home-v8-statement{
-  background:rgba(255,255,252,.96)!important;
-  border:1px solid rgba(192,219,187,.60)!important;
-  box-shadow:0 8px 28px rgba(51,83,52,.045)!important;
+ background:rgba(255,255,252,.97)!important;
+ border:1px solid rgba(191,218,185,.5)!important;
+ box-shadow:0 8px 28px rgba(51,83,52,.04)!important;
 }
-/* A shared white canvas for inner pages; their chapter washes have no seams. */
+/* Inner pages preserve their vibrant header and gain a distinct but blended
+   pastel transition into light content, rather than an all-white cut. */
 #page-explore,
 #page-reflections,
 #page-connect,
@@ -58,24 +63,42 @@
 #page-today{background:var(--aj-paper)!important}
 #page-explore .aj-explore-chapter.ivory,
 #page-explore .aj-explore-chapter.sage{
-  border:0!important;
-  box-shadow:none!important;
+ border:0!important;
+ box-shadow:none!important;
 }
-#page-explore .aj-explore-chapter.ivory{background:var(--aj-paper)!important}
-#page-explore .aj-explore-chapter.sage{
-  background:var(--aj-bloom-edges),var(--aj-bloom-sage),var(--aj-paper)!important;
+#page-explore .aj-explore-chapter:first-of-type{
+ background:var(--aj-wash-sage)!important;
 }
-#page-connect .aj-voice-section,
-#page-reflections .reflections-section,
-#page-products .products-section,
-#page-swaadhaya .product-coming-section,
-#page-bitbybit .product-coming-section,
-#page-vedini .product-coming-section,
-#page-join .join-invitation,
-#page-today .aj-today{background:var(--aj-paper)!important}
+#page-explore .aj-explore-chapter:nth-of-type(2){
+ background:var(--aj-wash-peach)!important;
+}
+#page-explore .aj-explore-chapter:nth-of-type(3){
+ background:var(--aj-wash-sage)!important;
+}
+#page-connect .aj-voice-section{
+ background:var(--aj-wash-sage)!important;
+}
 #page-connect .aj-connect-ending{
-  background:var(--aj-bloom-edges),var(--aj-bloom-peach),var(--aj-paper)!important;
+ background:var(--aj-wash-peach)!important;
 }
+#page-reflections .reflections-section{
+ background:var(--aj-wash-sage)!important;
+}
+#page-products .products-section{
+ background:var(--aj-wash-peach)!important;
+}
+#page-swaadhaya .product-coming-section,
+#page-vedini .product-coming-section,
+#page-join .join-invitation{
+ background:var(--aj-wash-sage)!important;
+}
+#page-bitbybit .product-coming-section{
+ background:var(--aj-wash-peach)!important;
+}
+#page-today .aj-today{
+ background:var(--aj-paper)!important;
+}
+
 /* Slender, integrated editorial navigation that remains fixed while scrolling. */
 #page-home .aj-home-quicknav{
   position:fixed!important;
