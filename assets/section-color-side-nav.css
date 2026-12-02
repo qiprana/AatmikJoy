@@ -362,3 +362,120 @@
 #page-explore .aj-explore-chapter{padding:clamp(54px,5vw,78px) 0!important}
 #page-explore .aj-explore-chapter-heading{margin-bottom:24px!important}
 #page-explore .aj-explore-chapter-heading h2{font-size:clamp(32px,3.8vw,50px)!important}
+
+/* A reading library that can expand into guides without pretending planned
+   articles are already published. New educational series and topic pathways. */
+#page-reflections .aj-reading-series{
+  background:var(--aj-wash-peach)!important;
+  padding:clamp(48px,5.7vw,76px) 0!important;
+}
+#page-reflections .aj-reading-series-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:clamp(25px,5vw,75px)!important;
+  align-items:start!important;
+  width:min(1100px,calc(100% - 42px))!important;
+  margin:0 auto!important;
+}
+#page-reflections .aj-reading-series-intro .eyebrow,
+#page-reflections .aj-reading-futures .eyebrow{
+  color:#866D4E!important;
+  font:700 11px/1.5 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.15em!important;
+}
+#page-reflections .aj-reading-series-intro h2,
+#page-reflections .aj-reading-futures h2{
+  color:#2D533D!important;
+  font:400 clamp(34px,3.4vw,49px)/1.18 Georgia,serif!important;
+  margin:12px 0 18px!important;
+  letter-spacing:-.018em!important;
+  text-wrap:balance;
+}
+#page-reflections .aj-reading-series-intro p:not(.eyebrow),
+#page-reflections .aj-reading-futures-lead{
+  color:#4E6B55!important;
+  font:400 clamp(16px,1.4vw,19px)/1.65 Georgia,serif!important;
+  margin:0 0 15px!important;
+}
+#page-reflections .aj-reading-series-intro .aj-series-note{
+  color:#9E7459!important;
+  font:600 12px/1.5 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.035em!important;
+  margin-top:20px!important;
+}
+#page-reflections .aj-reading-series-ideas{
+  border-top:1px solid rgba(141,165,130,.38)!important;
+}
+#page-reflections .aj-reading-series-ideas>div{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  padding:15px 7px!important;
+  border-bottom:1px solid rgba(141,165,130,.3)!important;
+}
+#page-reflections .aj-reading-series-ideas span{
+  color:#9A7660!important;
+  font:700 10px/1.5 Arial,sans-serif!important;
+  text-transform:uppercase;
+  letter-spacing:.11em!important;
+}
+#page-reflections .aj-reading-series-ideas h3{
+  margin:0!important;
+  color:#315A41!important;
+  font:400 clamp(19px,1.8vw,24px)/1.35 Georgia,serif!important;
+}
+#page-reflections .aj-reading-futures{
+  background:var(--aj-wash-sage)!important;
+  padding:clamp(55px,6vw,86px) 0!important;
+}
+#page-reflections .aj-reading-futures>.wrap{
+  max-width:1100px!important;
+  width:calc(100% - 42px)!important;
+  margin:auto!important;
+}
+#page-reflections .aj-reading-futures-lead{
+  max-width:770px!important;
+  margin-bottom:clamp(24px,3vw,36px)!important;
+}
+#page-reflections .aj-reading-futures-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,2vw,23px)!important;
+}
+#page-reflections .aj-reading-futures-grid article{
+  padding:clamp(21px,2.3vw,30px)!important;
+  background:rgba(255,255,253,.9)!important;
+  border:1px solid rgba(167,201,162,.5)!important;
+  border-radius:13px!important;
+}
+#page-reflections .aj-reading-futures-grid h3{
+  color:#31573F!important;
+  font:400 clamp(23px,2vw,28px)/1.25 Georgia,serif!important;
+  margin:0 0 11px!important;
+}
+#page-reflections .aj-reading-futures-grid p{
+  color:#58735E!important;
+  font:400 16px/1.7 Georgia,serif!important;
+  margin:0!important;
+}
+#page-reflections .reflections-section{
+  padding-top:clamp(44px,5vw,74px)!important;
+  padding-bottom:clamp(52px,6vw,90px)!important;
+}
+@media(max-width:760px){
+  #page-reflections .aj-reading-series-layout,
+  #page-reflections .aj-reading-futures-grid{
+    grid-template-columns:1fr!important;
+  }
+  #page-reflections .aj-reading-series-layout{gap:24px!important}
+  #page-reflections .aj-reading-futures-grid article{padding:22px!important}
+}
+/* The chapter switcher and Explore headings are unnumbered throughout. */
+#page-home .aj-chapter-count,#page-home .aj-chapter-number,
+#page-explore .aj-explore-topic .topic-index{
+  display:none!important;
+}
+#page-explore .aj-explore-topic .topic-body{padding-left:clamp(22px,3vw,34px)!important}
+#page-explore .aj-explore-overview-card .aj-explore-overview-index{
+  letter-spacing:.12em!important;
+}
