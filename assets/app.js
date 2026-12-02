@@ -221,10 +221,10 @@
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
    {title:'What is Health and Healing?',label:'Full article on AatmikJoy',url:'reflections/what-is-health-and-healing/',keywords:'health healing balance'},
    {title:'Connect',label:'Voice behind AatmikJoy',url:'#/connect',keywords:'connection conversation software engineer'},
-   {title:'Expressions',label:'Today, Vedini, BitbyBit, Swaadhaya',url:'#/products',keywords:'today expressions creations products'},
-   {title:'Vedini',label:'Study and chanting',url:'#/vedini',keywords:'chanting'},
-   {title:'BitbyBit',label:'Small daily steps',url:'#/bitbybit',keywords:'habits'},
-   {title:'Swaadhaya',label:'Self-study',url:'#/swaadhaya',keywords:'reflection'},
+   {title:'Expressions',label:'Today, Ayurveda & Yoga as Therapy, Vedini.stream, InnerDivine',url:'#/products',keywords:'today expressions creations wellbeing ayurveda yoga vedini innerdivine'},
+   {title:'Ayurveda & Yoga as Therapy',label:'Explore the approach to individual wellbeing',url:'#/connect',keywords:'ayurveda yoga therapy consultation lifestyle daily routine'},
+   {title:'Vedini.stream',label:'Sacred chants and meanings',url:'https://vedini.stream/',keywords:'vedini chanting sanskrit verse meaning',external:true},
+   {title:'InnerDivine',label:'Affirmations, intention, meditation',url:'https://qiprana.github.io/InnerDivine/',keywords:'affirmations inner connection meditation',external:true},
    {title:'Request to Join',label:'Prototype - request, profile and intake',url:'#/join',keywords:'join request membership'},
    {title:'Member Area',label:'Prototype - sample member space',url:'#/member',keywords:'member login'}
   ];
