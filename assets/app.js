@@ -146,7 +146,7 @@
    if(!initial) focusHeading(view);
    if(page==='explore' && sub) {
     // Deep links reveal the related subject on Explore, instead of a retired Paths accordion.
-    const alias={rhythm:'ayurveda',food:'nutrition',emotions:'psychology',inner:'yoga',breath:'centering',presence:'centering',compassion:'counselling',eft:'psychology',reflection:'yoga'};
+    const alias={rhythm:'ayurveda',food:'nutrition',emotions:'psychology',inner:'yoga',breath:'centering',presence:'centering',compassion:'counselling',music:'psychology',eft:'psychology',reflection:'yoga'};
     const topic=alias[sub]||sub;
     const detail=document.getElementById('explore-'+topic);
     if(detail && detail.matches('details.aj-explore-topic')) {
@@ -211,10 +211,9 @@
    {title:'Yogic Wisdom',label:'Awareness, self-study, being',url:'#/explore/yoga',keywords:'yoga philosophy'},
    {title:'Yoga as Therapy',label:'Individualized Yoga practices',url:'#/explore/yoga-therapy',keywords:'yoga therapy movement breath rest individual'},
    {title:'Yoga as Dinacharya',label:'Yoga as part of daily living',url:'#/explore/yoga-dinacharya',keywords:'daily routine dinacharya yoga morning daily practice'},
-   {title:'Music as Therapy',label:'Music and mind healing',url:'#/explore/music',keywords:'music sound music therapy mind healing emotion singing chanting listening expressive therapies'},
    {title:'Centering Practices',label:'Mind, body and breath',url:'#/explore/centering',keywords:'meditation breath'},
    {title:'Ayurvedic & Yogic Psychology',label:'Mind and emotional patterns',url:'#/explore/psychology',keywords:'emotions psychology'},
-   {title:'Ayurvedic & Yogic Counselling',label:'Listening and inquiry',url:'#/explore/counselling',keywords:'counselling dialogue'},
+   {title:'Self-Enquiry & Inner Work',label:'Reflection and emotional awareness',url:'#/explore/counselling',keywords:'self enquiry self inquiry inner work reflection emotions journaling counselling'},
    {title:'Energy Work',label:'Subtle awareness and experience',url:'#/explore/energy',keywords:'energy'},
    {title:'Today',label:'Personal journal, emotion flush, practice timers',url:'#/today',keywords:'daily thought journal centering self-care'},
    {title:'What is AatmikJoy?',label:'Reflection - My Grandmom, My Ayurveda Teachers and An acquaintance',url:'reflections/what-is-aatmikjoy/',keywords:'inner joy stories grandmom teachers'},
