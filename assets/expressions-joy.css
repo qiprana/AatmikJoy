@@ -193,3 +193,17 @@
  #page-products a.aj-expression-card{transition:none!important}
  #page-products a.aj-expression-card:hover{transform:none!important}
 }
+
+/* Updated Expressions: therapy and linked live creations. */
+#page-products .aj-expression-therapy .aj-expression-art{
+ background:linear-gradient(120deg,#EAF5E7,#FDF7EC 58%,#F7EDE2)!important;
+}
+#page-products .aj-expression-innerdivine .aj-expression-art{
+ background:linear-gradient(120deg,#FAEBE8,#FFF4E6 52%,#EAF2E6)!important;
+}
+#page-products .aj-expression-vedini .aj-expression-art{
+ background:linear-gradient(120deg,#FFF2DD,#F8E8DE 58%,#EDF4E8)!important;
+}
+#page-products .aj-expression-card[target="_blank"] .aj-expression-action{
+ text-decoration-thickness:1px!important;
+}
