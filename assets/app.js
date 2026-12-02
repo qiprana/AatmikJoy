@@ -209,7 +209,8 @@
    {title:'Ayurvedic Nutrition',label:'Food, digestion and nourishment',url:'#/explore/nutrition',keywords:'food digestion nourishment'},
    {title:'Herbs & the Living World',label:'Plants and nature',url:'#/explore/herbs',keywords:'plants herbs living world'},
    {title:'Yogic Wisdom',label:'Awareness, self-study, being',url:'#/explore/yoga',keywords:'yoga philosophy'},
-   {title:'Yoga Therapy',label:'Individualized movement and breath',url:'#/explore/yoga-therapy',keywords:'movement exercise'},
+   {title:'Yoga as Therapy',label:'Individualized Yoga practices',url:'#/explore/yoga-therapy',keywords:'yoga therapy movement breath rest individual'},
+   {title:'Yoga as Dinacharya',label:'Yoga as part of daily living',url:'#/explore/yoga-dinacharya',keywords:'daily routine dinacharya yoga morning daily practice'},
    {title:'Centering Practices',label:'Mind, body and breath',url:'#/explore/centering',keywords:'meditation breath'},
    {title:'Ayurvedic & Yogic Psychology',label:'Mind and emotional patterns',url:'#/explore/psychology',keywords:'emotions psychology'},
    {title:'Ayurvedic & Yogic Counselling',label:'Listening and inquiry',url:'#/explore/counselling',keywords:'counselling dialogue'},
@@ -230,7 +231,7 @@
   const dialog=$('#site-search-dialog');
   const updateSearch = () => {
    const query=$('#site-search-input').value.trim().slice(0,120), q=normalize(query);
-   const matches=q?searchIndex.filter(item=>normalize(`${item.title} ${item.label} ${item.keywords}`).includes(q)):searchPages.filter((_,i)=>[0,1,3,11,12,13,15,16].includes(i));
+   const matches=q?searchIndex.filter(item=>normalize(`${item.title} ${item.label} ${item.keywords}`).includes(q)):searchPages.filter(item=>['Home','Explore','Ayurvedic Nutrition','Reflections','Connect','Expressions','Today','Yoga as Dinacharya'].includes(item.title));
    $('#site-search-results').innerHTML=matches.length?matches.map(item=>`<a class="search-result" href="${escapeHTML(item.url)}" ${item.external?'target="_blank" rel="noopener noreferrer"':''}><span><strong>${highlight(item.title,query)}</strong><small>${highlight(item.label,query)}${item.external?' - opens original in a new tab':''}</small></span>${icon(item.external?'external':'arrow')}</a>`).join(''):'<p class="search-none">No matches. Try a topic such as Ayurveda, Yoga, rhythm or healing.</p>';
    $('#site-search-status').textContent=`${matches.length} ${q?'results':'suggestions'}`;
   };
