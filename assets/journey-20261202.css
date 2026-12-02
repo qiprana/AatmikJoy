@@ -254,3 +254,27 @@
     transition:none!important;
   }
 }
+/* Preserve the complete original Voice. The journey link is a separate,
+   understated next step, never a replacement for the narrative. */
+#page-connect .aj-voice-journey-bridge{
+  margin-top:clamp(23px,3vw,35px)!important;
+  padding:clamp(19px,2vw,25px)!important;
+  border:1px solid rgba(171,198,164,.36)!important;
+  border-radius:14px!important;
+  background:linear-gradient(115deg,rgba(237,246,231,.7),rgba(255,248,237,.75))!important;
+}
+#page-connect .aj-voice-text .aj-voice-journey-note{
+  margin:0 0 11px!important;
+  color:#59715C!important;
+  font:italic 400 clamp(16.5px,1.5vw,19px)/1.55 Georgia,serif!important;
+}
+#page-connect .aj-voice-journey-bridge .aj-voice-journey-link{
+  margin:0!important;
+  font:600 16px/1.45 Georgia,serif!important;
+}
+@media(max-width:660px){
+  #page-connect .aj-voice-journey-bridge{
+    margin-top:20px!important;
+    padding:17px!important;
+  }
+}
