@@ -109,7 +109,7 @@
 
   // In-memory demo state only. Nothing is written to storage, cookies or a URL.
   const demo = {stage:'request',name:'Alex',approved:false,requested:false,memberOpen:false,intakePart:0,complete:false};
-  const pageTitles = {home:'Exploring the Joy of Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',reflections:'My Reflections',products:'Products',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
+  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',reflections:'My Reflections',products:'Expressions',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
   let lastRoute = '';
   const focusHeading = container => {
    const heading = Array.from(container.querySelectorAll('h1,h2')).find(h => h.getClientRects().length);
@@ -203,7 +203,7 @@
 
   // Native <dialog> search: actual searchable links, no decorative dummy input.
   const searchPages = [
-   {title:'Home',label:'AatmikJoy · Exploring the Joy of Being',url:'#/home',keywords:'joy wholeness wellbeing'},
+   {title:'Home',label:'AatmikJoy · The Joy of Just Being',url:'#/home',keywords:'joy wholeness wellbeing'},
    {title:'Explore',label:'Ayurveda, Yoga and the inner life',url:'#/explore',keywords:'ayurveda yoga therapy psychology wisdom'},
    {title:'Ayurvedic Wisdom',label:'Life, individuality, seasons and balance',url:'#/explore/ayurveda',keywords:'daily rhythm dinacharya individuality'},
    {title:'Ayurvedic Nutrition',label:'Food, digestion and nourishment',url:'#/explore/nutrition',keywords:'food digestion nourishment'},
@@ -219,7 +219,7 @@
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
    {title:'What is Health and Healing?',label:'Full article on AatmikJoy',url:'reflections/what-is-health-and-healing/',keywords:'health healing balance'},
    {title:'Connect',label:'Voice behind AatmikJoy',url:'#/connect',keywords:'connection conversation software engineer'},
-   {title:'Products',label:'Today, Vedini, BitbyBit, Swaadhaya',url:'#/products',keywords:'today products'},
+   {title:'Expressions',label:'Today, Vedini, BitbyBit, Swaadhaya',url:'#/products',keywords:'today expressions creations products'},
    {title:'Vedini',label:'Study and chanting',url:'#/vedini',keywords:'chanting'},
    {title:'BitbyBit',label:'Small daily steps',url:'#/bitbybit',keywords:'habits'},
    {title:'Swaadhaya',label:'Self-study',url:'#/swaadhaya',keywords:'reflection'},
