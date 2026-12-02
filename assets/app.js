@@ -211,6 +211,7 @@
    {title:'Yogic Wisdom',label:'Awareness, self-study, being',url:'#/explore/yoga',keywords:'yoga philosophy'},
    {title:'Yoga as Therapy',label:'Individualized Yoga practices',url:'#/explore/yoga-therapy',keywords:'yoga therapy movement breath rest individual'},
    {title:'Yoga as Dinacharya',label:'Yoga as part of daily living',url:'#/explore/yoga-dinacharya',keywords:'daily routine dinacharya yoga morning daily practice'},
+   {title:'Music as Therapy',label:'Music and mind healing',url:'#/explore/music',keywords:'music sound music therapy mind healing emotion singing chanting listening expressive therapies'},
    {title:'Centering Practices',label:'Mind, body and breath',url:'#/explore/centering',keywords:'meditation breath'},
    {title:'Ayurvedic & Yogic Psychology',label:'Mind and emotional patterns',url:'#/explore/psychology',keywords:'emotions psychology'},
    {title:'Ayurvedic & Yogic Counselling',label:'Listening and inquiry',url:'#/explore/counselling',keywords:'counselling dialogue'},
