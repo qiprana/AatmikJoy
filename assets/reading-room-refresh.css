@@ -226,3 +226,133 @@
  #page-reflections .aj-library-controls .aj-view-picker{margin-top:9px!important}
  #page-reflections .library-meta p:last-child{display:none!important}
 }
+
+/* Connect: practical consultation education, following personalized wellbeing.
+   Preserve the existing introduction; keep these common questions scannable
+   and visible without an additional click. */
+#page-connect .aj-consultation-guide{
+  box-sizing:border-box!important;
+  padding:clamp(44px,5.3vw,75px) 0 clamp(42px,5.3vw,70px)!important;
+  background:
+    radial-gradient(ellipse 72% 82% at 92% 10%,rgba(220,236,213,.34),transparent 82%),
+    linear-gradient(180deg,#FFFFFD 0%,#FCFDF9 52%,#FFFEFA 100%)!important;
+}
+#page-connect .aj-consultation-guide>.wrap{
+  box-sizing:border-box!important;
+  max-width:1110px!important;
+  width:calc(100% - 42px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+#page-connect .aj-consultation-guide-intro{
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  column-gap:clamp(25px,5vw,65px)!important;
+  align-items:end!important;
+  margin-bottom:clamp(25px,3.2vw,42px)!important;
+}
+#page-connect .aj-consultation-guide-intro>.eyebrow{
+  grid-column:1/-1!important;
+  margin:0 0 10px!important;
+  color:#977653!important;
+  font:700 11px/1.5 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.14em!important;
+}
+#page-connect .aj-consultation-guide-intro h2{
+  grid-column:1!important;
+  margin:0!important;
+  font:400 clamp(31px,3.5vw,47px)/1.22 Georgia,"Times New Roman",serif!important;
+  color:#315640!important;
+  text-wrap:balance;
+}
+#page-connect .aj-consultation-guide-intro>p:not(.eyebrow){
+  grid-column:2!important;
+  margin:0!important;
+  color:#526C57!important;
+  font:400 clamp(16px,1.4vw,18px)/1.65 Georgia,serif!important;
+}
+#page-connect .aj-consultation-guide-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(24px,3.5vw,43px) clamp(30px,5vw,70px)!important;
+}
+#page-connect .aj-consultation-guide-item{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:clamp(16px,1.8vw,22px) 0 0!important;
+  border:0!important;
+  border-top:1px solid rgba(159,189,155,.62)!important;
+  background:transparent!important;
+}
+#page-connect .aj-consultation-guide-item>.aj-consultation-guide-kicker{
+  margin:0 0 10px!important;
+  font:700 10px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  color:#9D775C!important;
+}
+#page-connect .aj-consultation-guide-item h3{
+  color:#315941!important;
+  font:400 clamp(22px,2.1vw,28px)/1.27 Georgia,"Times New Roman",serif!important;
+  margin:0 0 10px!important;
+  text-wrap:balance;
+}
+#page-connect .aj-consultation-guide-item>p:not(.aj-consultation-guide-kicker){
+  margin:0!important;
+  font:400 clamp(15.5px,1.3vw,17px)/1.65 Georgia,serif!important;
+  color:#536D58!important;
+}
+#page-connect .aj-consultation-guide-footnote{
+  margin-top:clamp(26px,3.3vw,43px)!important;
+}
+#page-connect .aj-consultation-guide-footnote p{
+  padding:16px 18px!important;
+  margin:0!important;
+  color:#66806B!important;
+  border-radius:11px!important;
+  background:rgba(233,244,229,.49)!important;
+  font:italic 400 15px/1.55 Georgia,serif!important;
+}
+#page-connect #connect-consultation-guide{scroll-margin-top:125px}
+@media(max-width:760px){
+  #page-connect .aj-consultation-guide{
+    padding:33px 0 39px!important;
+  }
+  #page-connect .aj-consultation-guide>.wrap{
+    width:calc(100% - 34px)!important;
+  }
+  #page-connect .aj-consultation-guide-intro{
+    display:block!important;
+    margin-bottom:23px!important;
+  }
+  #page-connect .aj-consultation-guide-intro h2{
+    margin:0 0 12px!important;
+    font-size:clamp(29px,6.8vw,37px)!important;
+  }
+  #page-connect .aj-consultation-guide-intro>p:not(.eyebrow){
+    font-size:16px!important;
+    line-height:1.6!important;
+  }
+  #page-connect .aj-consultation-guide-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  #page-connect .aj-consultation-guide-item{
+    padding-top:14px!important;
+  }
+  #page-connect .aj-consultation-guide-item h3{
+    font-size:clamp(21px,5.4vw,25px)!important;
+    margin-bottom:7px!important;
+  }
+  #page-connect .aj-consultation-guide-item>p:not(.aj-consultation-guide-kicker){
+    font-size:15.5px!important;
+    line-height:1.6!important;
+  }
+  #page-connect .aj-consultation-guide-footnote{
+    margin-top:23px!important;
+  }
+  #page-connect .aj-consultation-guide-footnote p{
+    padding:13px!important;
+    font-size:14.5px!important;
+  }
+}
