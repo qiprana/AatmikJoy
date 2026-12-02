@@ -9,7 +9,7 @@
     if (!home || !rail || !hero) return;
     const toggle = rail.querySelector(".aj-home-nav-toggle");
     const chapterTitle = rail.querySelector(".aj-chapter-current");
-    const chapterCount = rail.querySelector(".aj-chapter-count");
+
     const buttons = Array.from(rail.querySelectorAll("[data-home-section]"));
     const items = buttons.map(button => {
       const heading = document.getElementById(button.dataset.homeSection);
@@ -20,10 +20,8 @@
     let userScrollLock = 0;
     function setCurrent(item) {
       if (!item) return;
-      const index = items.indexOf(item);
       const label = item.button.querySelector("span:last-child")?.textContent || item.button.textContent.trim();
       if (chapterTitle) chapterTitle.textContent = label;
-      if (chapterCount) chapterCount.textContent = String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
       items.forEach(entry => {
         const current = entry === item;
         entry.button.classList.toggle("is-current",current);
