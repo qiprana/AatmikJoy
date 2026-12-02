@@ -3,18 +3,18 @@
    brightest point near the center, then returns to the same ivory base.
    The slender edge navigation from the previous review remains unchanged. */
 :root{
- --aj-paper:#FFFEFA;
- --aj-flow-ivory:#FFFEFA;
+ --aj-paper:#FFFFFD;
+ --aj-flow-ivory:#FFFFFD;
  --aj-flow-sage:#EAF5E6;
  --aj-railink:#3C6549;
  --aj-wash-sage:
-   linear-gradient(180deg,#FFFEFA 0%,rgba(255,254,250,0) 14%,rgba(255,254,250,0) 86%,#FFFEFA 100%),
-   radial-gradient(ellipse 70% 74% at 78% 50%,rgba(150,209,154,.18),transparent 92%),
-   linear-gradient(180deg,#F6FCF3 0%,#E4F1DF 35%,#DEEDD8 52%,#E9F5E5 77%,#FAFDF8 100%);
+   linear-gradient(180deg,#FFFFFD 0%,rgba(255,255,253,0) 16%,rgba(255,255,253,0) 84%,#FFFFFD 100%),
+   radial-gradient(ellipse 70% 74% at 78% 50%,rgba(167,219,170,.12),transparent 92%),
+   linear-gradient(180deg,#FCFEFA 0%,#F0F8ED 35%,#E9F4E4 52%,#F4FAF2 77%,#FFFFFD 100%);
  --aj-wash-peach:
-   linear-gradient(180deg,#FFFEFA 0%,rgba(255,254,250,0) 14%,rgba(255,254,250,0) 86%,#FFFEFA 100%),
-   radial-gradient(ellipse 70% 74% at 24% 48%,rgba(253,191,142,.20),transparent 93%),
-   linear-gradient(180deg,#FFF9F1 0%,#FFEAD5 34%,#FFE4CB 52%,#FFF0E1 78%,#FFFCF7 100%);
+   linear-gradient(180deg,#FFFFFD 0%,rgba(255,255,253,0) 16%,rgba(255,255,253,0) 84%,#FFFFFD 100%),
+   radial-gradient(ellipse 70% 74% at 24% 48%,rgba(253,204,157,.12),transparent 93%),
+   linear-gradient(180deg,#FFFFFC 0%,#FFF7ED 34%,#FFF1E3 52%,#FFFAF4 78%,#FFFFFD 100%);
 }
 #page-home{
  background:var(--aj-paper)!important;
@@ -26,12 +26,11 @@
 /* True alternating washes: sage / peach / sage / peach / sage / peach. */
 #page-home .home-v8-intent.aj-home-chapter,
 #page-home .aj-home-everyday.aj-home-chapter,
-#page-home .aj-home-glimpses.aj-home-chapter{
+#page-home .aj-home-begin.aj-home-chapter{
  background:var(--aj-wash-sage)!important;
 }
 #page-home .home-v9-philosophy.aj-home-chapter,
-#page-home .aj-wisdom-panels.aj-home-chapter,
-#page-home .aj-home-begin.aj-home-chapter{
+#page-home .aj-home-glimpses.aj-home-chapter{
  background:var(--aj-wash-peach)!important;
 }
 #page-home .aj-home-chapter{
@@ -97,6 +96,72 @@
 }
 #page-today .aj-today{
  background:var(--aj-paper)!important;
+}
+
+/* The original three-card exploration now lives within Explore, ahead of Ayurveda.
+   These scoped classes prevent the old homepage visual rules from leaking. */
+#page-explore .aj-explore-overview{
+ background:var(--aj-wash-sage)!important;
+ padding:clamp(52px,6vw,83px) 0 clamp(57px,6vw,88px)!important;
+}
+#page-explore .aj-explore-overview>.wrap{
+ width:min(1120px,calc(100% - 36px))!important;
+ margin:0 auto!important;
+}
+#page-explore .aj-explore-overview-heading{
+ max-width:920px!important;
+ margin:0 auto clamp(28px,4vw,45px)!important;
+ text-align:center!important;
+}
+#page-explore .aj-explore-overview-heading .eyebrow{
+ color:#7D7753!important;
+ font:700 11px/1.5 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.15em!important;
+}
+#page-explore .aj-explore-overview-heading h2{
+ margin:10px auto 18px!important;
+ color:#2B533B!important;
+ font:400 clamp(36px,4vw,54px)/1.2 Georgia,"Times New Roman",serif!important;
+ text-wrap:balance;
+}
+#page-explore .aj-explore-overview-heading p:not(.eyebrow){
+ max-width:800px!important;
+ margin:0 auto!important;
+ color:#47654D!important;
+ font:400 clamp(16px,1.5vw,19px)/1.65 Georgia,serif!important;
+}
+#page-explore .aj-explore-overview-grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:clamp(14px,2vw,24px)!important;
+}
+#page-explore .aj-explore-overview-card{
+ padding:clamp(22px,2.5vw,32px)!important;
+ border:1px solid rgba(177,204,170,.55)!important;
+ border-radius:15px!important;
+ background:rgba(255,255,253,.89)!important;
+ box-shadow:0 8px 26px rgba(49,82,51,.035)!important;
+}
+#page-explore .aj-explore-overview-index{
+ display:block!important;
+ color:#9B7958!important;
+ font:700 10px/1.45 Arial,sans-serif!important;
+ letter-spacing:.12em!important;
+ margin-bottom:15px!important;
+}
+#page-explore .aj-explore-overview-card h3{
+ margin:0 0 13px!important;
+ color:#2C523D!important;
+ font:400 clamp(23px,2.2vw,30px)/1.25 Georgia,serif!important;
+}
+#page-explore .aj-explore-overview-card p{
+ margin:0!important;
+ color:#4C6652!important;
+ font:400 16px/1.65 Georgia,serif!important;
+}
+@media(max-width:850px){
+ #page-explore .aj-explore-overview-grid{grid-template-columns:1fr!important}
+ #page-explore .aj-explore-overview-card{padding:22px!important}
 }
 
 /* Compact chapter switcher: inspired by progressive-disclosure patterns, not a timeline.
