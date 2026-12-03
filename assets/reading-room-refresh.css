@@ -227,116 +227,55 @@
  #page-reflections .library-meta p:last-child{display:none!important}
 }
 
-/* Connect: three pathways of exploration, not an intake questionnaire.
-   The practical preparation details are available in an accessible disclosure. */
-#page-connect .aj-explore-together{
+/* Connect: preparation information should help visitors begin, not repeat
+   the educational Explore page. Collapsible guidance keeps the reading short. */
+#page-connect .aj-connect-preparing{
   box-sizing:border-box!important;
-  padding:clamp(46px,5vw,68px) 0 clamp(48px,5.2vw,72px)!important;
-  background:
-    radial-gradient(ellipse 72% 80% at 94% 12%,rgba(214,236,207,.32),transparent 80%),
-    linear-gradient(180deg,#FFFEFC 0%,#F9FBF5 56%,#FFFEFB 100%)!important;
+  padding:clamp(32px,4.3vw,56px) 0 clamp(39px,4.9vw,66px)!important;
+  background:linear-gradient(180deg,#FFFEFA 0%,#F6F9F2 65%,#FFFEFB 100%)!important;
 }
-#page-connect .aj-explore-together>.wrap{
+#page-connect .aj-connect-preparing-layout{
   box-sizing:border-box!important;
+  width:min(1110px,calc(100% - 42px))!important;
   max-width:1110px!important;
-  width:calc(100% - 42px)!important;
-  margin-inline:auto!important;
-}
-#page-connect .aj-explore-together-intro{
-  display:flex!important;
-  flex-direction:column!important;
+  margin:0 auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:clamp(24px,4vw,55px)!important;
   align-items:center!important;
-  gap:0!important;
-  text-align:center!important;
-  max-width:870px!important;
-  margin-bottom:clamp(28px,3.3vw,42px)!important;
 }
-#page-connect .aj-explore-together-intro>.eyebrow{
-  margin:0 0 12px!important;
-  color:#947555!important;
+#page-connect .aj-connect-preparing-intro{
+  min-width:0!important;
+}
+#page-connect .aj-connect-preparing-intro .eyebrow{
+  margin:0 0 11px!important;
+  color:#9B7957!important;
   font:700 11px/1.45 Arial,Helvetica,sans-serif!important;
   letter-spacing:.14em!important;
 }
-#page-connect .aj-explore-together-intro h2{
-  margin:0 auto 14px!important;
-  color:#31573F!important;
-  font:400 clamp(34px,4vw,51px)/1.18 Georgia,"Times New Roman",serif!important;
+#page-connect .aj-connect-preparing-intro h2{
+  margin:0 0 13px!important;
+  color:#315941!important;
+  font:400 clamp(30px,3.1vw,41px)/1.22 Georgia,"Times New Roman",serif!important;
   text-wrap:balance!important;
 }
-#page-connect .aj-explore-together-intro>p:not(.eyebrow){
-  max-width:760px!important;
-  margin:0 auto!important;
-  color:#56715C!important;
-  font:400 clamp(17px,1.4vw,19px)/1.65 Georgia,serif!important;
-}
-#page-connect .aj-explore-together-stages{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:clamp(13px,1.8vw,22px)!important;
-  align-items:stretch!important;
-}
-#page-connect .aj-together-stage{
-  box-sizing:border-box!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:0!important;
-  min-width:0!important;
-  min-height:0!important;
+#page-connect .aj-connect-preparing-intro p:not(.eyebrow){
+  max-width:500px!important;
+  color:#57705C!important;
+  font:400 clamp(16px,1.35vw,18px)/1.6 Georgia,serif!important;
   margin:0!important;
-  padding:clamp(21px,2vw,28px)!important;
-  border:1px solid rgba(161,192,157,.47)!important;
-  border-radius:17px!important;
-  background:rgba(255,255,253,.84)!important;
-  box-shadow:0 8px 24px rgba(58,83,57,.035)!important;
-}
-#page-connect .aj-together-stage:nth-child(2){
-  background:rgba(238,246,233,.75)!important;
-}
-#page-connect .aj-together-symbol{
-  box-sizing:border-box!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:48px!important;
-  height:48px!important;
-  min-width:48px!important;
-  margin:0 0 18px!important;
-  color:#658D68!important;
-  background:#EAF3E8!important;
-  border-radius:50%!important;
-}
-#page-connect .aj-together-sprout{
-  background:#F7EAE2!important;
-  color:#B48167!important;
-}
-#page-connect .aj-together-sun{
-  background:#EDF2DF!important;
-  color:#8C985D!important;
-}
-#page-connect .aj-together-stage h3{
-  margin:0 0 10px!important;
-  color:#2F5940!important;
-  font:400 clamp(24px,2.25vw,29px)/1.23 Georgia,serif!important;
-  text-wrap:balance;
-}
-#page-connect .aj-together-stage p{
-  margin:0!important;
-  color:#58715D!important;
-  font:400 clamp(16px,1.25vw,17px)/1.62 Georgia,serif!important;
-}
-#page-connect .aj-explore-together-preparation{
-  margin-top:clamp(25px,3vw,37px)!important;
 }
 #page-connect .aj-prepare-details{
   box-sizing:border-box!important;
-  max-width:900px!important;
-  margin:0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
   overflow:hidden!important;
   border:1px solid rgba(143,180,145,.5)!important;
   border-radius:15px!important;
-  background:#FFFEFB!important;
-  box-shadow:0 6px 23px rgba(50,83,52,.035)!important;
+  background:rgba(255,254,251,.96)!important;
+  box-shadow:0 6px 22px rgba(50,83,52,.04)!important;
 }
 #page-connect .aj-prepare-details summary{
   box-sizing:border-box!important;
@@ -345,15 +284,13 @@
   justify-content:space-between!important;
   gap:12px!important;
   min-height:76px!important;
-  padding:17px clamp(19px,2.4vw,27px)!important;
+  padding:17px clamp(18px,2.4vw,26px)!important;
   cursor:pointer!important;
   list-style:none!important;
-  color:#31563C!important;
+  color:#31583F!important;
 }
 #page-connect .aj-prepare-details summary::-webkit-details-marker{display:none}
-#page-connect .aj-prepare-details summary:hover{
-  background:#F2F8ED!important;
-}
+#page-connect .aj-prepare-details summary:hover{background:#F3F8EF!important}
 #page-connect .aj-prepare-details summary:focus-visible{
   outline:3px solid #558565!important;
   outline-offset:-3px!important;
@@ -361,79 +298,58 @@
 #page-connect .aj-prepare-summary-copy{
   display:flex!important;
   flex-direction:column!important;
-  align-items:flex-start!important;
   gap:4px!important;
+  align-items:flex-start!important;
 }
 #page-connect .aj-prepare-summary-copy strong{
-  font:600 clamp(18px,1.8vw,22px)/1.3 Georgia,serif!important;
+  font:600 clamp(18px,1.7vw,22px)/1.3 Georgia,serif!important;
   color:#31573F!important;
 }
 #page-connect .aj-prepare-summary-copy small{
-  font:400 14px/1.5 Georgia,serif!important;
-  color:#607962!important;
+  color:#647A68!important;
+  font:400 14px/1.45 Georgia,serif!important;
 }
 #page-connect .aj-prepare-chevron{
   flex:0 0 20px!important;
-  color:#648E6A!important;
-  transition:transform .2s ease!important;
+  color:#668C6D!important;
+  transition:transform .18s ease!important;
 }
 #page-connect .aj-prepare-details[open] .aj-prepare-chevron{
   transform:rotate(180deg)!important;
 }
 #page-connect .aj-prepare-content{
-  border-top:1px solid rgba(155,189,151,.4)!important;
-  padding:clamp(19px,2vw,26px) clamp(19px,2.4vw,27px)!important;
+  padding:clamp(18px,2vw,25px)!important;
+  border-top:1px solid rgba(151,184,148,.4)!important;
 }
 #page-connect .aj-prepare-content p{
   margin:0 0 13px!important;
-  color:#526B58!important;
-  font:400 16px/1.7 Georgia,serif!important;
+  font:400 16px/1.68 Georgia,serif!important;
+  color:#516B57!important;
 }
 #page-connect .aj-prepare-content p:last-child{margin-bottom:0!important}
 #page-connect #connect-consultation-guide{scroll-margin-top:125px!important}
-/* The centered floating section navigator must not cover the actual reading
-   columns on mid-size desktop screens. Reserve a slim side gutter on Connect. */
+/* On medium desktops, reserve space for the centered floating navigator. */
 @media(min-width:1051px) and (max-width:1700px){
-  #page-connect .aj-voice-layout,
   #page-connect .aj-connect-consultations-layout,
-  #page-connect .aj-explore-together>.wrap,
-  #page-connect .aj-connect-ending>.wrap{
+  #page-connect .aj-connect-preparing-layout{
     box-sizing:border-box!important;
     width:min(1110px,calc(100% - 330px))!important;
     max-width:1110px!important;
     margin-left:auto!important;
     margin-right:clamp(286px,22vw,328px)!important;
   }
-  #page-connect .aj-explore-together-intro,
-  #page-connect .aj-explore-together-preparation{
-    max-width:870px!important;
-  }
 }
-@media(min-width:1051px) and (max-width:1370px){
-  #page-connect .aj-explore-together-stages{
+@media(min-width:1051px) and (max-width:1480px){
+  #page-connect .aj-connect-preparing-layout{
     grid-template-columns:minmax(0,1fr)!important;
-    gap:12px!important;
+    gap:20px!important;
   }
-  #page-connect .aj-together-stage{
-    display:grid!important;
-    grid-template-columns:48px minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important;
-    column-gap:17px!important;
-    align-items:start!important;
-    padding:18px 20px!important;
-  }
-  #page-connect .aj-together-symbol{grid-column:1!important;grid-row:1/span 2!important;margin:0!important}
-  #page-connect .aj-together-stage h3{grid-column:2!important;margin:0 0 6px!important;font-size:24px!important}
-  #page-connect .aj-together-stage p{grid-column:2!important}
 }
 @media(max-width:1050px){
-  #page-connect .aj-explore-together-stages{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  #page-connect .aj-connect-preparing-layout{
+    grid-template-columns:minmax(0,1fr)!important;
   }
-  #page-connect .aj-together-stage:last-child{
-    grid-column:1/-1!important;
-  }
-  /* At tablet widths a right-side centered rail obscures text; dock it as on phones. */
+  /* Tablet-sized viewports should not place the float above the text. */
   #page-connect .aj-section-guide{
     top:auto!important;
     bottom:14px!important;
@@ -443,67 +359,33 @@
   }
 }
 @media(max-width:760px){
-  #page-connect .aj-explore-together{
-    padding:35px 0 44px!important;
+  #page-connect .aj-connect-preparing{
+    padding:29px 0 38px!important;
   }
-  #page-connect .aj-explore-together>.wrap{
+  #page-connect .aj-connect-preparing-layout{
     width:calc(100% - 34px)!important;
     max-width:calc(100% - 34px)!important;
-    margin-inline:auto!important;
+    gap:18px!important;
   }
-  #page-connect .aj-explore-together-intro{
-    margin-bottom:25px!important;
+  #page-connect .aj-connect-preparing-intro h2{
+    font-size:clamp(28px,7vw,36px)!important;
+    margin-bottom:10px!important;
   }
-  #page-connect .aj-explore-together-intro h2{
-    font-size:clamp(30px,7.3vw,40px)!important;
-    margin-bottom:11px!important;
-  }
-  #page-connect .aj-explore-together-intro>p:not(.eyebrow){
-    font-size:16.5px!important;
-    line-height:1.56!important;
-  }
-  #page-connect .aj-explore-together-stages{
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:11px!important;
-  }
-  #page-connect .aj-together-stage,
-  #page-connect .aj-together-stage:last-child{
-    grid-column:auto!important;
-    display:grid!important;
-    grid-template-columns:40px minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important;
-    column-gap:13px!important;
-    padding:17px!important;
-    border-radius:13px!important;
-  }
-  #page-connect .aj-together-symbol{
-    grid-column:1!important;
-    grid-row:1/span 2!important;
-    width:40px!important;
-    height:40px!important;
-    min-width:40px!important;
-    margin:0!important;
-  }
-  #page-connect .aj-together-symbol svg{width:23px!important;height:23px!important}
-  #page-connect .aj-together-stage h3{
-    grid-column:2!important;
-    font-size:clamp(21px,5.4vw,25px)!important;
-    margin:0 0 6px!important;
-  }
-  #page-connect .aj-together-stage p{
-    grid-column:2!important;
-    font-size:15.5px!important;
+  #page-connect .aj-connect-preparing-intro p:not(.eyebrow){
+    font-size:16px!important;
     line-height:1.57!important;
   }
-  #page-connect .aj-explore-together-preparation{margin-top:21px!important}
   #page-connect .aj-prepare-details summary{
-    padding:16px!important;
-    min-height:68px!important;
+    min-height:66px!important;
+    padding:15px!important;
   }
   #page-connect .aj-prepare-summary-copy strong{font-size:18px!important}
   #page-connect .aj-prepare-summary-copy small{font-size:13px!important}
   #page-connect .aj-prepare-content{padding:16px!important}
-  #page-connect .aj-prepare-content p{font-size:15.5px!important;line-height:1.65!important}
+  #page-connect .aj-prepare-content p{
+    font-size:15.5px!important;
+    line-height:1.63!important;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   #page-connect .aj-prepare-chevron{transition:none!important}
