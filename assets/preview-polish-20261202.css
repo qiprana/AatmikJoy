@@ -1,0 +1,21 @@
+/* Preview-only additions: 2026-12-02. Keep existing editorial visual system. */
+#page-connect .aj-connect-invitation-layout,
+#page-connect .aj-connect-consultations-layout{align-items:start!important}
+#page-connect .aj-connect-invitation-copy,
+#page-connect .aj-connect-invitation-links,
+#page-connect .aj-consultations-intro,
+#page-connect .aj-consultations-questions{min-width:0!important}
+#page-connect .aj-connect-invitation h2{overflow-wrap:normal!important}
+#page-connect .aj-contact-email{overflow-wrap:anywhere!important}
+#page-connect .aj-consultations-questions>p{margin-top:0!important}
+#page-connect .aj-preparing-article-link a{color:#315d40;text-underline-offset:4px;font:600 16px/1.5 Georgia,serif}
+@media (min-width:931px) and (max-width:1250px){
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout{max-width:1030px!important;width:calc(100% - 120px)!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,4vw,52px)!important}
+}
+@media(max-width:930px){
+ .site-header #primary-nav>a{font-size:clamp(10px,1.8vw,13px)!important;padding-inline:1px!important;letter-spacing:0!important}
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout{grid-template-columns:minmax(0,1fr)!important;width:calc(100% - 36px)!important}
+}
+@media(max-width:365px){.site-header #primary-nav>a{font-size:10px!important}}
