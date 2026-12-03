@@ -16,11 +16,6 @@
       return heading && {button, heading, section: heading.closest(".aj-home-chapter")};
     }).filter(Boolean);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const visibleMapButtons = Array.from(home.querySelectorAll(".aj-home-reading-map-card [data-home-chapter]"));
-    visibleMapButtons.forEach(button => button.addEventListener("click", () => {
-      const target = buttons.find(entry => entry.dataset.homeSection === button.dataset.homeChapter);
-      if (target) target.click();
-    }));
     let rafPending = false;
     let userScrollLock = 0;
     function setCurrent(item) {
@@ -31,12 +26,6 @@
         const current = entry === item;
         entry.button.classList.toggle("is-current",current);
         if(current) entry.button.setAttribute("aria-current","location"); else entry.button.removeAttribute("aria-current");
-      });
-      visibleMapButtons.forEach(button => {
-        const current = button.dataset.homeChapter === item.heading.id;
-        button.classList.toggle("is-current",current);
-        if (current) button.setAttribute("aria-current","location");
-        else button.removeAttribute("aria-current");
       });
     }
     const close = () => {
