@@ -402,7 +402,7 @@
     width:min(1110px,calc(100% - 330px))!important;
     max-width:1110px!important;
     margin-left:auto!important;
-    margin-right:clamp(260px,19vw,310px)!important;
+    margin-right:clamp(286px,22vw,328px)!important;
   }
   #page-connect .aj-explore-together-intro,
   #page-connect .aj-explore-together-preparation{
