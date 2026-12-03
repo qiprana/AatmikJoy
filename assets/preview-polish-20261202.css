@@ -19,3 +19,26 @@
  #page-connect .aj-connect-consultations-layout{grid-template-columns:minmax(0,1fr)!important;width:calc(100% - 36px)!important}
 }
 @media(max-width:365px){.site-header #primary-nav>a{font-size:10px!important}}
+
+/* Align the invitation contact's content edge with the personalization column.
+   Both chapters share one editorial grid; the contact card extends into the gutter
+   so its padded eyebrow begins at the same x-position as the list eyebrow. */
+@media(min-width:1391px){
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout{
+   box-sizing:border-box!important;
+   width:calc(100% - 48px)!important;
+   max-width:1580px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   column-gap:clamp(40px,4vw,68px)!important;
+   align-items:start!important;
+ }
+ #page-connect .aj-connect-invitation-links{
+   --aj-contact-inset:clamp(20px,2.5vw,31px);
+   width:calc(100% + var(--aj-contact-inset))!important;
+   max-width:none!important;
+   margin-left:calc(-1 * var(--aj-contact-inset))!important;
+ }
+}
