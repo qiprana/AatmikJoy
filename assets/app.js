@@ -136,7 +136,7 @@
    const samePage = lastRoute === page;
    $$('.page').forEach(el => {el.hidden=el.dataset.page!==page;});
    $$('[data-nav]').forEach(link => {
-    if(link.dataset.nav===page || (['today','vedini','bitbybit','swaadhaya'].includes(page) && link.dataset.nav==='products') || (page==='reflections' && link.dataset.nav==='reflections') || (['journey','voice'].includes(page) && link.dataset.nav==='connect')) link.setAttribute('aria-current','page');
+    if(link.dataset.nav===page || (['today','vedini','bitbybit','swaadhaya'].includes(page) && link.dataset.nav==='products') || (page==='reflections' && link.dataset.nav==='reflections') || (page==='journey' && link.dataset.nav==='voice') || (page==='voice' && link.dataset.nav==='voice')) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
    });
    setMenu(false);
@@ -220,6 +220,7 @@
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
    {title:'What is Health and Healing?',label:'Full article on AatmikJoy',url:'reflections/what-is-health-and-healing/',keywords:'health healing balance'},
    {title:'Connect',label:'An open invitation, contact and personalized wellbeing',url:'#/connect',keywords:'contact email conversation connection personalized wellbeing ayurveda yoga'},
+   {title:'Understanding a consultation',label:'Preparation, listening, assessment and everyday practice',url:'reflections/understanding-a-consultation/',keywords:'consultation preparation assessment personalized Ayurveda Yoga'},
    {title:'The Voice',label:'The person and questions behind AatmikJoy',url:'#/voice',keywords:'about aatmikjoy human voice software engineer personal reflections curiosity who are we'},
    {title:'My Journey of Learning & Healing',label:'Personal healing, training, curiosity, and continuing studies',url:'#/journey',keywords:'my journey about me the voice qualifications certifications basava acupuncture footzonology svyasa yoga bharati kerala ayurveda inner mba'},
    {title:'Personalized Ayurveda & Yoga',label:'Wellbeing guidance shaped around individual needs and rhythms',url:'#/connect',keywords:'personalization customization individual lifestyle nourishment yoga breath habits rest'},
