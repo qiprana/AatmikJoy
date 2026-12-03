@@ -1,110 +1,161 @@
-/* Preview Connect layout fix, 2026-12-02.
-   Both chapters use the identical container and columns. Do not allow the
-   floating chapter guide to overlap reading content. */
+/* AatmikJoy preview, Home reading map experiment and Connect breathing room.
+   Keep other pages untouched. Loaded last to override legacy page-specific gutters. */
+#page-connect {--aj-contact-inset:clamp(20px,2.5vw,31px)}
 #page-connect .aj-connect-invitation-copy,
 #page-connect .aj-connect-invitation-links,
 #page-connect .aj-consultations-intro,
-#page-connect .aj-consultations-questions {
-  min-width:0!important;
+#page-connect .aj-consultations-questions{min-width:0!important}
+#page-connect .aj-contact-email{overflow-wrap:anywhere!important}
+#page-connect .aj-consultations-questions>p{margin-top:0!important}
+#page-connect .aj-preparing-article-link a{color:#315d40;text-underline-offset:4px;font:600 16px/1.5 Georgia,serif}
+/* Normal, centered reading area with real margins, rather than an empty
+   300px right-hand rail that pushes the content to the edge. */
+@media (min-width:1051px) {
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout {
+   box-sizing:border-box!important;
+   width:min(1450px,calc(100% - 128px))!important;
+   max-width:1450px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+   display:grid!important;
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   column-gap:clamp(48px,5vw,82px)!important;
+   row-gap:25px!important;
+   align-items:start!important;
+ }
+ #page-connect .aj-connect-invitation-links {
+   width:calc(100% + var(--aj-contact-inset))!important;
+   max-width:none!important;
+   margin-left:calc(-1 * var(--aj-contact-inset))!important;
+ }
+ #page-connect .aj-consultations-questions {padding-left:0!important;}
+ #page-connect .aj-wisdom-acknowledgement,
+ #page-connect .aj-connect-preparing-layout {
+   box-sizing:border-box!important;
+   width:min(1450px,calc(100% - 128px))!important;
+   max-width:1450px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+ }
 }
-#page-connect .aj-connect-invitation h2 { overflow-wrap:normal!important; }
-#page-connect .aj-contact-email { overflow-wrap:anywhere!important; }
-#page-connect .aj-consultations-questions>p { margin-top:0!important; }
-#page-connect .aj-preparing-article-link a {
-  color:#315d40;text-underline-offset:4px;font:600 16px/1.5 Georgia,serif;
+@media (min-width:931px) and (max-width:1050px) {
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout,
+ #page-connect .aj-wisdom-acknowledgement,
+ #page-connect .aj-connect-preparing-layout {
+   box-sizing:border-box!important;
+   width:calc(100% - 80px)!important;
+   max-width:900px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+ }
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout {
+   grid-template-columns:minmax(0,1fr)!important;
+   gap:30px!important;
+ }
+ #page-connect .aj-connect-invitation-links{max-width:680px!important;margin-left:0!important}
+ #page-connect .aj-consultations-questions{padding-left:var(--aj-contact-inset)!important;max-width:680px!important}
 }
-#page-connect {
-  --aj-contact-inset:clamp(20px,2.5vw,31px);
+@media (min-width:931px) {
+ /* The compact chapter switcher stays near the screen edge, not over
+    the reading column at mid-page. */
+ #page-connect .aj-section-guide {
+   position:fixed!important;
+   top:auto!important;
+   bottom:16px!important;
+   right:16px!important;
+   transform:none!important;
+   width:180px!important;
+ }
+ #page-connect .aj-section-guide.is-open{width:min(238px,calc(100vw - 32px))!important}
 }
-/* A reserved right gutter keeps the fixed, 240px chapter navigator clear. */
-@media(min-width:1051px) {
-  #page-connect .aj-connect-invitation-layout,
-  #page-connect .aj-connect-consultations-layout {
-    box-sizing:border-box!important;
-    display:grid!important;
-    width:min(1260px,calc(100% - 340px))!important;
-    max-width:1260px!important;
-    margin-left:auto!important;
-    margin-right:clamp(286px,22vw,328px)!important;
-    gap:clamp(30px,4vw,64px)!important;
-    align-items:start!important;
-  }
+/* Home only: an in-flow, accessible chapter card preview, matching
+   the calm style and readable spacing of reflection tables of contents. */
+#page-home .aj-home-reading-map {
+  background:linear-gradient(180deg,#f2f7ec 0%,#fffdf8 100%)!important;
+  padding:clamp(44px,5.6vw,74px) 0!important;
 }
-@media(min-width:1391px) {
-  #page-connect .aj-connect-invitation-layout,
-  #page-connect .aj-connect-consultations-layout {
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  }
-  /* The contact card has padding: move its boundary one inset to the left.
-     The label inside the card now starts at exactly the list column's x. */
-  #page-connect .aj-connect-invitation-links {
-    width:calc(100% + var(--aj-contact-inset))!important;
-    max-width:none!important;
-    margin-left:calc(-1 * var(--aj-contact-inset))!important;
-  }
-  #page-connect .aj-consultations-questions {
-    padding-left:0!important;
-  }
+#page-home .aj-home-reading-map-layout {
+  max-width:1190px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(275px,355px)!important;
+  align-items:center!important;
+  column-gap:clamp(52px,7vw,118px)!important;
+  row-gap:24px!important;
 }
-/* The site guide is centered on desktop: stack both chapters together on
-   medium screens, rather than allowing one to encroach into the guide. */
-@media(min-width:1051px) and (max-width:1390px) {
-  #page-connect .aj-connect-invitation-layout,
-  #page-connect .aj-connect-consultations-layout {
-    grid-template-columns:minmax(0,1fr)!important;
-  }
-  #page-connect .aj-connect-invitation-links {
-    width:100%!important;
-    max-width:680px!important;
-    margin-left:0!important;
-  }
-  #page-connect .aj-consultations-questions {
-    box-sizing:border-box!important;
-    width:100%!important;
-    max-width:680px!important;
-    padding-left:var(--aj-contact-inset)!important;
-  }
+#page-home .aj-home-reading-map-copy .eyebrow{
+  color:#92785D!important;
+  font:700 12px/1.5 Arial,sans-serif!important;
+  letter-spacing:.15em!important;
+  margin:0 0 15px!important;
 }
-@media(min-width:931px) and (max-width:1050px) {
-  #page-connect .aj-connect-invitation-layout,
-  #page-connect .aj-connect-consultations-layout {
-    width:calc(100% - 64px)!important;
-    max-width:840px!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    align-items:start!important;
-    gap:24px!important;
-  }
-  #page-connect .aj-connect-invitation-links { max-width:680px!important; }
-  #page-connect .aj-consultations-questions {
-    box-sizing:border-box!important;
-    max-width:680px!important;
-    padding-left:var(--aj-contact-inset)!important;
-  }
+#page-home .aj-home-reading-map-copy h2{
+  margin:0 0 19px!important;
+  font:400 clamp(34px,3.8vw,52px)/1.17 Georgia,serif!important;
+  letter-spacing:-.025em!important;
+  color:#345840!important;
 }
-@media(max-width:930px) {
-  .site-header #primary-nav>a {
-    font-size:clamp(10px,1.8vw,13px)!important;
-    padding-inline:1px!important;
-    letter-spacing:0!important;
-  }
-  #page-connect .aj-connect-invitation-layout,
-  #page-connect .aj-connect-consultations-layout {
-    width:calc(100% - 36px)!important;
-    max-width:none!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-    grid-template-columns:minmax(0,1fr)!important;
-  }
-  #page-connect .aj-connect-invitation-links {
-    width:100%!important;
-    margin-left:0!important;
-  }
-  #page-connect .aj-consultations-questions {
-    padding-left:0!important;
-  }
+#page-home .aj-home-reading-map-copy p:not(.eyebrow){
+  margin:0!important;
+  max-width:560px!important;
+  font:400 clamp(17px,1.6vw,21px)/1.65 Georgia,serif!important;
+  color:#607765!important;
 }
-@media(max-width:365px) {
-  .site-header #primary-nav>a { font-size:10px!important; }
+#page-home .aj-home-reading-map-card {
+  box-sizing:border-box!important;
+  background:#f0f6ee!important;
+  border:1px solid #c8ddc6!important;
+  border-radius:23px!important;
+  padding:clamp(27px,3.1vw,42px)!important;
 }
+#page-home .aj-home-reading-map-card h3 {
+  margin:0 0 22px!important;
+  color:#54745C!important;
+  font:700 13px/1.5 Arial,sans-serif!important;
+  letter-spacing:.16em!important;
+}
+#page-home .aj-home-reading-map-card button {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  border:0!important;
+  border-left:2px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#466C4E!important;
+  padding:7px 0 7px 13px!important;
+  margin:0 0 12px!important;
+  text-align:left!important;
+  cursor:pointer!important;
+  font:400 clamp(17px,1.48vw,20px)/1.45 Georgia,serif!important;
+  transition:color .16s ease,border-color .16s ease!important;
+}
+#page-home .aj-home-reading-map-card button:last-child{margin-bottom:0!important}
+#page-home .aj-home-reading-map-card button:hover,
+#page-home .aj-home-reading-map-card button.is-current{
+  color:#294D36!important;
+  border-left-color:#7A9E7F!important;
+}
+#page-home .aj-home-reading-map-card button.is-current{font-weight:600!important}
+#page-home .aj-home-reading-map-card button:focus-visible{
+  outline:2px solid #598560!important;
+  outline-offset:4px!important;
+}
+@media(min-width:931px){
+ #page-home .aj-home-quicknav,
+ #page-home .aj-home-quicknav.is-visible {display:none!important}
+}
+@media(max-width:930px){
+ .site-header #primary-nav>a{font-size:clamp(10px,1.8vw,13px)!important;padding-inline:1px!important;letter-spacing:0!important}
+ #page-home .aj-home-reading-map{display:none!important}
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout {
+   grid-template-columns:minmax(0,1fr)!important;
+   max-width:none!important;
+   width:calc(100% - 36px)!important;
+   margin:0 auto!important;
+ }
+}
+@media(max-width:365px){.site-header #primary-nav>a{font-size:10px!important}}
