@@ -109,7 +109,7 @@
 
   // In-memory demo state only. Nothing is written to storage, cookies or a URL.
   const demo = {stage:'request',name:'Alex',approved:false,requested:false,memberOpen:false,intakePart:0,complete:false};
-  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Expressions',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
+  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',voice:'The Voice',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Expressions',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
   let lastRoute = '';
   const focusHeading = container => {
    const heading = Array.from(container.querySelectorAll('h1,h2')).find(h => h.getClientRects().length);
@@ -136,7 +136,7 @@
    const samePage = lastRoute === page;
    $$('.page').forEach(el => {el.hidden=el.dataset.page!==page;});
    $$('[data-nav]').forEach(link => {
-    if(link.dataset.nav===page || (['today','vedini','bitbybit','swaadhaya'].includes(page) && link.dataset.nav==='products') || (page==='reflections' && link.dataset.nav==='reflections') || (page==='journey' && link.dataset.nav==='connect')) link.setAttribute('aria-current','page');
+    if(link.dataset.nav===page || (['today','vedini','bitbybit','swaadhaya'].includes(page) && link.dataset.nav==='products') || (page==='reflections' && link.dataset.nav==='reflections') || (['journey','voice'].includes(page) && link.dataset.nav==='connect')) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
    });
    setMenu(false);
@@ -219,7 +219,8 @@
    {title:'What is AatmikJoy?',label:'Reflection - My Grandmom, My Ayurveda Teachers and An acquaintance',url:'reflections/what-is-aatmikjoy/',keywords:'inner joy stories grandmom teachers'},
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
    {title:'What is Health and Healing?',label:'Full article on AatmikJoy',url:'reflections/what-is-health-and-healing/',keywords:'health healing balance'},
-   {title:'Connect',label:'The Voice and personalized Ayurveda & Yoga',url:'#/connect',keywords:'connection conversation voice personalized wellbeing consultation ayurveda yoga'},
+   {title:'Connect',label:'An open invitation, contact and personalized wellbeing',url:'#/connect',keywords:'contact email conversation connection personalized wellbeing ayurveda yoga'},
+   {title:'The Voice',label:'The person and questions behind AatmikJoy',url:'#/voice',keywords:'about aatmikjoy human voice software engineer personal reflections curiosity who are we'},
    {title:'My Journey of Learning & Healing',label:'Personal healing, training, curiosity, and continuing studies',url:'#/journey',keywords:'my journey about me the voice qualifications certifications basava acupuncture footzonology svyasa yoga bharati kerala ayurveda inner mba'},
    {title:'Personalized Ayurveda & Yoga',label:'Wellbeing guidance shaped around individual needs and rhythms',url:'#/connect',keywords:'personalization customization individual lifestyle nourishment yoga breath habits rest'},
    {title:'Expressions',label:'Today, Ayurveda & Yoga as Therapy, Vedini.stream, InnerDivine',url:'#/products',keywords:'today expressions creations wellbeing ayurveda yoga vedini innerdivine'},
