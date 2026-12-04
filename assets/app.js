@@ -57,11 +57,26 @@
    const matches = articles.filter(a => (selectedCategory === 'all' || a.category === selectedCategory) && normalize(`${a.title} ${a.label} ${a.prompt}`).includes(q));
    const visibleMatches = matches.slice(0, reflectionsVisible);
    $('#reflection-grid').dataset.cardStyle = reflectionDisplay;
-   $('#reflection-grid').innerHTML = visibleMatches.map(a => `
+   const makeCards = items => items.map(a => `
     <a class="reflection-card" href="${escapeHTML(a.url)}" ${a.local ? '' : 'target="_blank" rel="noopener noreferrer"'} aria-label="Read ${escapeHTML(a.title)}${a.local ? '' : ' (opens in a new tab)'}">
      <span class="reflection-image-wrap"><img class="reflection-image" src="${asset(a.image)}" alt="${escapeHTML(a.alt)}" loading="lazy" width="640" height="292"></span>
-     <div class="reflection-body"><span class="article-tag ${a.category==='women'?'rose':''}">${highlight(a.label,query)}</span><h2>${highlight(a.title,query)}</h2><p>${highlight(a.prompt,query)}</p></div>
+     <div class="reflection-body"><span class="article-tag ${a.category==='women'?'rose':''}">${highlight(a.label,query)}</span><h2>${highlight(a.title,query)}</h2><p>${highlight(a.prompt,query)}</p><span class="aj-reading-source">${a.local ? 'AatmikJoy reflection' : 'Linked resource'}</span></div>
     </a>`).join('');
+   const topics = [
+    {category:'health',label:'Health & Healing'},
+    {category:'ayurveda',label:'Ayurveda'},
+    {category:'yoga',label:'Yoga & Inner Inquiry'},
+    {category:'women',label:"Women's Wellbeing"}
+   ];
+   const groupAllTopics = selectedCategory === 'all' && q.length === 0;
+   $('#reflection-grid').classList.toggle('is-grouped',groupAllTopics);
+   $('#reflection-grid').innerHTML = groupAllTopics
+    ? topics.map(topic => {
+       const list = visibleMatches.filter(a => a.category === topic.category);
+       if (!list.length) return '';
+       return `<div class="aj-reflection-group-title"><h3>${escapeHTML(topic.label)}</h3><span>${list.length} ${list.length===1?'reading':'readings'}</span></div>${makeCards(list)}`;
+      }).join('')
+    : makeCards(visibleMatches);
    $('#no-reflections').hidden = matches.length !== 0;
    const shown = visibleMatches.length;
    $('#reflection-count').textContent = matches.length === 0 ? 'No reflections found' : shown < matches.length ? `Showing ${shown} of ${matches.length} reflections` : `${matches.length} ${matches.length===1?'reflection':'reflections'}${q?' matching your search':''}`;
