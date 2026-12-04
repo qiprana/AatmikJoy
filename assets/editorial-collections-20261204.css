@@ -317,3 +317,126 @@
 @media(prefers-reduced-motion:reduce){
   #page-products .aj-ayurveda-resource{transition:none!important}
 }
+
+/* Dec 4 desktop refinement: keep the approved mobile layout unchanged.
+   Make the reading room a compact discovery toolbar so readings begin sooner. */
+@media (min-width:931px){
+  #page-reflections .reflections-section{
+    padding-top:clamp(18px,2.2vw,28px)!important;
+    padding-bottom:clamp(36px,4vw,56px)!important;
+  }
+  #page-reflections .aj-library-shell{
+    padding:clamp(17px,2.2vw,24px)!important;
+    margin-bottom:clamp(12px,1.5vw,20px)!important;
+    border-radius:18px!important;
+  }
+  #page-reflections .aj-library-header{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.25fr) minmax(270px,.8fr)!important;
+    align-items:center!important;
+    gap:14px 28px!important;
+    margin-bottom:14px!important;
+  }
+  #page-reflections .aj-library-heading{max-width:none!important}
+  #page-reflections .aj-library-heading .eyebrow{
+    margin:0 0 5px!important;
+  }
+  #page-reflections .aj-library-heading h2{
+    margin:0 0 5px!important;
+    font:400 clamp(27px,2.6vw,34px)/1.16 Georgia,serif!important;
+  }
+  #page-reflections .aj-library-heading p:not(.eyebrow){
+    max-width:570px!important;
+    font-size:14px!important;
+    line-height:1.45!important;
+  }
+  #page-reflections .aj-library-search{
+    max-width:none!important;
+    width:100%!important;
+    align-self:center!important;
+  }
+  #page-reflections .aj-library-search .search-field{
+    min-height:43px!important;
+  }
+  #page-reflections .aj-library-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:end!important;
+    column-gap:12px!important;
+    row-gap:8px!important;
+    padding-top:12px!important;
+  }
+  #page-reflections .aj-library-controls .aj-topics-caption{
+    margin:0 0 6px!important;
+    font-size:10px!important;
+  }
+  #page-reflections .aj-library-controls .filter-list{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+  }
+  #page-reflections .aj-library-controls .filter{
+    min-height:33px!important;
+    padding:6px 9px!important;
+    border-radius:17px!important;
+    font-size:12px!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-picker{
+    justify-self:end!important;
+    align-self:end!important;
+    padding:0!important;
+    gap:5px!important;
+    white-space:nowrap!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-label{font-size:9px!important}
+  #page-reflections .aj-library-controls .reflection-display-button{
+    min-height:31px!important;
+    padding:5px 7px!important;
+    font-size:11px!important;
+  }
+  #page-reflections .library-meta{
+    margin-top:10px!important;
+    padding:9px 0 0!important;
+    gap:6px 16px!important;
+  }
+  #page-reflections .library-meta p{font-size:12px!important}
+  #page-reflections #reflection-count{font-size:14px!important}
+  #page-reflections .reflection-grid{
+    margin-top:7px!important;
+    column-gap:18px!important;
+    row-gap:14px!important;
+  }
+  #page-reflections .aj-reflection-group-title{
+    margin:12px 0 0!important;
+    padding:10px 0 0!important;
+    gap:6px 15px!important;
+  }
+  #page-reflections .aj-reflection-group-title:first-child{
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+  #page-reflections .aj-reflection-group-title h3{
+    font-size:clamp(22px,2.1vw,26px)!important;
+  }
+  #page-reflections .aj-reflection-group-title span{font-size:11px!important}
+  #page-reflections .reflection-grid[data-card-style="text"] .reflection-body{
+    min-height:182px!important;
+    padding:22px 25px!important;
+  }
+  #page-reflections .aj-reading-source{margin-top:10px!important}
+}
+/* On narrower desktops let View sit on its own compact line rather than
+   shrinking topic buttons or causing horizontal overflow. */
+@media (min-width:931px) and (max-width:1199px){
+  #page-reflections .aj-library-header{
+    grid-template-columns:minmax(0,1fr) minmax(250px,.78fr)!important;
+    column-gap:17px!important;
+  }
+  #page-reflections .aj-library-controls{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:8px!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-picker{
+    justify-self:start!important;
+  }
+}
