@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">AatmikJoy two waves</title>
+<rect width="64" height="64" rx="13" fill="#FFFCF4"/>
+<path d="M8 27 C18 17 27 17 38 23 C46 28 52 28 57 24" fill="none" stroke="#347344" stroke-width="8" stroke-linecap="round"/>
+<path d="M8 43 C19 33 29 36 39 41 C47 45 53 41 57 37" fill="none" stroke="#78A431" stroke-width="8" stroke-linecap="round"/>
+</svg>
