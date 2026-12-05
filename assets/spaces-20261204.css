@@ -243,3 +243,14 @@
 @media(prefers-reduced-motion:reduce){
   #page-products a.aj-space-card{transition:none!important}
 }
+
+/* Reduce the large seam below the Spaces hero on desktop. Keep the
+   original heading, section geometry and mobile spacing unchanged. */
+@media(min-width:931px){
+  #main-content #page-products .aj-expressions-gallery.aj-spaces-gallery{
+    padding-top:clamp(17px,2vw,25px)!important;
+  }
+  #main-content #page-products #expression-everyday.aj-spaces-collection{
+    padding-top:0!important;
+  }
+}
