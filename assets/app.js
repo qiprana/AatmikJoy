@@ -74,7 +74,8 @@
     const matches = articles.filter(a =>
       (selectedCategory === 'all' || a.category === selectedCategory) &&
       normalize(a.title + ' ' + a.label + ' ' + a.prompt + ' ' + (a.source || '')).includes(q));
-    const originals = matches.filter(a => a.local);
+    const originalOrder = ['what-is-aatmikjoy','health-healing','ayurveda-living','yoga-identity','understanding-consultation'];
+    const originals = matches.filter(a => a.local).sort((a,b) => originalOrder.indexOf(a.id) - originalOrder.indexOf(b.id));
     const resources = matches.filter(a => !a.local);
     $('#reflection-grid').innerHTML = originals.map(a => makeReflectionCard(a,query)).join('');
     $('#reflection-resource-grid').innerHTML = resources.map(a => makeSharedResource(a,query)).join('');
