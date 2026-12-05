@@ -36,11 +36,11 @@
   // These URLs and titles came from the material supplied for this website.
   // Short questions are editorial prompts, not claimed article quotations.
   const articles = [
-   {id:'understanding-consultation',category:'health',label:'Ayurveda & Yoga',title:'A conversation about your wellbeing',prompt:'What happens during a consultation, and how can Ayurveda and Yoga become part of everyday life?',image:'reflection-health.webp',alt:'A quiet morning with flowers and a cup',source:'Read on AatmikJoy',url:'reflections/understanding-a-consultation/',local:true},
-   {id:'what-is-aatmikjoy',category:'health',label:'Personal Reflections',title:'What is AatmikJoy?',prompt:'What does the joy within feel like? Three encounters that keep this question alive.',image:'reflection-equanimity.webp',alt:'Quiet landscape with flowers and balanced stones',source:'Read on AatmikJoy',url:'reflections/what-is-aatmikjoy/',local:true},
-   {id:'health-healing',category:'health',label:'Health & Healing',title:'What is Health and Healing?',prompt:'What does it mean to explore health and healing as a whole-person journey?',image:'reflection-health.webp',alt:'A cup and flowers on a table in the morning light',source:'Read on AatmikJoy',url:'reflections/what-is-health-and-healing/',local:true},
-   {id:'ayurveda-living',category:'ayurveda',label:'Ayurveda',title:'Ayurveda - A Pathway to Healthy Living',prompt:'How might Ayurvedic wisdom become part of the way we approach everyday life?',image:'reflection-ayurveda.webp',alt:'A mortar, herbs and a brass vessel on a sunlit table',source:'Read on AatmikJoy',url:'reflections/ayurveda-a-pathway-to-healthy-living/',local:true},
-   {id:'yoga-identity',category:'yoga',label:'Yoga & Inner Inquiry',title:'Yoga - What Are We Identified With?',prompt:'A question to sit with: what do we take ourselves to be?',image:'reflection-yoga.webp',alt:'A person sitting quietly with a view of sunrise hills',source:'Read on AatmikJoy',url:'reflections/yoga-what-are-we-identified-with/',local:true},
+   {id:'understanding-consultation',addedAt:'2026-12-03T05:16:20Z',category:'health',label:'Ayurveda & Yoga',title:'A conversation about your wellbeing',prompt:'What happens during a consultation, and how can Ayurveda and Yoga become part of everyday life?',image:'reflection-health.webp',alt:'A quiet morning with flowers and a cup',source:'Read on AatmikJoy',url:'reflections/understanding-a-consultation/',local:true},
+   {id:'what-is-aatmikjoy',addedAt:'2026-11-19T01:33:01Z',category:'health',label:'Personal Reflections',title:'What is AatmikJoy?',prompt:'What does the joy within feel like? Three encounters that keep this question alive.',image:'reflection-equanimity.webp',alt:'Quiet landscape with flowers and balanced stones',source:'Read on AatmikJoy',url:'reflections/what-is-aatmikjoy/',local:true},
+   {id:'health-healing',addedAt:'2026-11-05T01:23:47Z',category:'health',label:'Health & Healing',title:'What is Health and Healing?',prompt:'What does it mean to explore health and healing as a whole-person journey?',image:'reflection-health.webp',alt:'A cup and flowers on a table in the morning light',source:'Read on AatmikJoy',url:'reflections/what-is-health-and-healing/',local:true},
+   {id:'ayurveda-living',addedAt:'2026-11-19T23:18:50Z',category:'ayurveda',label:'Ayurveda',title:'Ayurveda - A Pathway to Healthy Living',prompt:'How might Ayurvedic wisdom become part of the way we approach everyday life?',image:'reflection-ayurveda.webp',alt:'A mortar, herbs and a brass vessel on a sunlit table',source:'Read on AatmikJoy',url:'reflections/ayurveda-a-pathway-to-healthy-living/',local:true},
+   {id:'yoga-identity',addedAt:'2026-11-19T23:18:52Z',category:'yoga',label:'Yoga & Inner Inquiry',title:'Yoga - What Are We Identified With?',prompt:'A question to sit with: what do we take ourselves to be?',image:'reflection-yoga.webp',alt:'A person sitting quietly with a view of sunrise hills',source:'Read on AatmikJoy',url:'reflections/yoga-what-are-we-identified-with/',local:true},
    {id:'ayurveda-professionals',category:'ayurveda',label:'Ayurveda',title:'Ayurveda for Professionals',prompt:'Explore the resource you shared from Kerala Ayurveda Academy - USA.',image:'reflection-professionals.webp',alt:'A stack of books with small flowers in warm light',source:'Resource linked through Notion',url:'https://app.notion.com/Ayurveda-for-Professionals-Sridevi-Nagaraj-Kerala-Ayurveda-Academy-USA-3864aeae774f80cd9045f22207957721?pvs=21'},
    {id:'equanimity',category:'yoga',label:'Yoga & Inner Inquiry',title:'Equanimity through Right Perspective',prompt:'An invitation to reflect on perspective and the way we meet life.',image:'reflection-equanimity.webp',alt:'Balanced stones and a small flower overlooking hills',source:'Yoga Bharati',url:'https://yogabharati.org/article-blog/equanimity-through-right-perspective-2024'},
    {id:'samyoga',category:'women',label:"Women's Wellbeing",title:"Samyoga for Women's Wellbeing",prompt:'Explore the shared resource on a whole-person approach to women\u2019s wellbeing.',image:'reflection-women.webp',alt:'A pink lotus opening in golden sunlight',source:'Original page on Notion',url:'https://app.notion.com/Samyoga-for-Women-s-Wellbeing-32e4aeae774f80d2ad90f51c0085d479?pvs=21'}
@@ -50,6 +50,17 @@
   // Editorial reading room: AatmikJoy writing first; external resources below.
   // Search and topic filters remain available without occupying the first screen.
   let selectedCategory = 'all';
+  let reflectionView = 'latest';
+  const viewSwitchers = $('[data-reflection-view]');
+  // Dates represent when the articles were added to the preview site, not
+  // necessarily when the author's original writing was first published.
+  const newestFirst = (a,b) => (Date.parse(b.addedAt || '1970-01-01') || 0) - (Date.parse(a.addedAt || '1970-01-01') || 0);
+  const articleThemes = [
+    {category:'health',title:'Health & Healing'},
+    {category:'ayurveda',title:'Ayurveda'},
+    {category:'yoga',title:'Yoga & Inner Inquiry'},
+    {category:'women',title:"Women's Wellbeing"}
+  ];
   const reflectionSearch = $('#reflection-search');
   const topicSelect = $('#reflection-topic-select');
   const searchToggle = $('#reflection-search-toggle');
@@ -74,10 +85,23 @@
     const matches = articles.filter(a =>
       (selectedCategory === 'all' || a.category === selectedCategory) &&
       normalize(a.title + ' ' + a.label + ' ' + a.prompt + ' ' + (a.local ? '' : (a.source || ''))).includes(q));
-    const originalOrder = ['what-is-aatmikjoy','health-healing','ayurveda-living','yoga-identity','understanding-consultation'];
-    const originals = matches.filter(a => a.local).sort((a,b) => originalOrder.indexOf(a.id) - originalOrder.indexOf(b.id));
+    const originals = matches.filter(a => a.local).sort(newestFirst);
     const resources = matches.filter(a => !a.local);
-    $('#reflection-grid').innerHTML = originals.map(a => makeReflectionCard(a,query)).join('');
+    const grid = $('#reflection-grid');
+    grid.dataset.view = reflectionView;
+    grid.innerHTML = reflectionView === 'themes'
+      ? articleThemes.map(theme => {
+          const items = originals.filter(a => a.category === theme.category);
+          if (!items.length) return '';
+          return '<div class="aj-reflection-theme-heading"><h3>' + escapeHTML(theme.title) + '</h3><span>' +
+            items.length + ' ' + (items.length===1?'reflection':'reflections') + '</span></div>' +
+            items.map(a => makeReflectionCard(a,query)).join('');
+        }).join('')
+      : originals.map(a => makeReflectionCard(a,query)).join('');
+    $('#reflection-list-title').textContent = reflectionView === 'themes' ? 'Browse by theme' : 'Latest reflections';
+    viewSwitchers.forEach(button => {
+      button.setAttribute('aria-pressed',String(button.dataset.reflectionView === reflectionView));
+    });
     $('#reflection-resource-grid').innerHTML = resources.map(a => makeSharedResource(a,query)).join('');
     $('#reflections-further-reading').hidden = resources.length === 0;
     $('#no-reflections').hidden = matches.length !== 0;
@@ -106,6 +130,10 @@
   $('#clear-reflection-search').addEventListener('click', () => {
     reflectionSearch.value='';renderReflections();reflectionSearch.focus();
   });
+  viewSwitchers.forEach(button => button.addEventListener('click', () => {
+    reflectionView = button.dataset.reflectionView === 'themes' ? 'themes' : 'latest';
+    renderReflections();
+  }));
   topicSelect.addEventListener('change', () => {
     selectedCategory=topicSelect.value;renderReflections();
   });
