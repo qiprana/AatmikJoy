@@ -6,7 +6,7 @@ const storageKey='aatmikjoy-care-v1',journalKey='aatmikjoy-journal-v1';
 const dateKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const examples={
- meditation:{name:'Meditation',kind:'minutes',target:3,when:'Anytime'},
+ meditation:{name:'Meditation',kind:'minutes',target:2,when:'Anytime'},
  eyes:{name:'Gentle eye rest and exercises',kind:'minutes',target:3,when:'Throughout the day'},
  nostril:{name:'Alternate-nostril breathing',kind:'minutes',target:5,when:'Anytime'},
  breaths:{name:'Five mindful breaths',kind:'minutes',target:2,when:'Anytime'},
