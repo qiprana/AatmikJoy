@@ -51,7 +51,7 @@
   // Search and topic filters remain available without occupying the first screen.
   let selectedCategory = 'all';
   let reflectionView = 'latest';
-  const viewSwitchers = $('[data-reflection-view]');
+  const viewSwitchers = Array.from(document.querySelectorAll('[data-reflection-view]'));
   // Dates represent when the articles were added to the preview site, not
   // necessarily when the author's original writing was first published.
   const newestFirst = (a,b) => (Date.parse(b.addedAt || '1970-01-01') || 0) - (Date.parse(a.addedAt || '1970-01-01') || 0);
