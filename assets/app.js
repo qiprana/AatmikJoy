@@ -161,7 +161,7 @@
 
   // In-memory demo state only. Nothing is written to storage, cookies or a URL.
   const demo = {stage:'request',name:'Alex',approved:false,requested:false,memberOpen:false,intakePart:0,complete:false};
-  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',voice:'The Voice',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Spaces',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
+  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',voice:'The Voice',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Explorations',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
   let lastRoute = '';
   const focusHeading = container => {
    const heading = Array.from(container.querySelectorAll('h1,h2')).find(h => h.getClientRects().length);
@@ -178,7 +178,7 @@
    const [rawPage='home',sub=''] = hash.split('/');
    // Backward-compatible old bookmarks now open Daily Rhythm under Connect.
    // Honor earlier bookmarks without reviving the retired Paths page.
-   const page = rawPage === 'spaces' ? 'products' : (rawPage === 'glimpses' ? 'reflections' : ((rawPage === 'paths' || (rawPage === 'home' && sub === 'rhythm')) ? 'explore' : rawPage));
+   const page = (rawPage === 'spaces' || rawPage === 'explorations') ? 'products' : (rawPage === 'glimpses' ? 'reflections' : ((rawPage === 'paths' || (rawPage === 'home' && sub === 'rhythm')) ? 'explore' : rawPage));
    return {page:Object.hasOwn(pageTitles,page)?page:'home',sub};
   };
   const renderRoute = (initial=false) => {
@@ -276,7 +276,7 @@
    {title:'The Voice',label:'The person and questions behind AatmikJoy',url:'#/voice',keywords:'about aatmikjoy human voice software engineer personal reflections curiosity who are we'},
    {title:'My Journey of Learning & Healing',label:'Personal healing, training, curiosity, and continuing studies',url:'#/journey',keywords:'my journey about me the voice qualifications certifications basava acupuncture footzonology svyasa yoga bharati kerala ayurveda inner mba'},
    {title:'Personalized Ayurveda & Yoga',label:'Wellbeing guidance shaped around individual needs and rhythms',url:'#/connect',keywords:'personalization customization individual lifestyle nourishment yoga breath habits rest'},
-   {title:'Spaces',label:'Independent tools and small projects for wellbeing and learning',url:'#/spaces',keywords:'spaces tools projects modules today wellbeing companion bitbybit swaadhaya vedini innerdivine ayurveda yoga practice learning'},
+   {title:'Explorations',label:'Tools, practices, and resources for everyday wellbeing and learning',url:'#/explorations',keywords:'spaces tools projects modules today wellbeing companion bitbybit swaadhaya vedini innerdivine ayurveda yoga practice learning'},
    {title:'Ayurveda & Yoga as Therapy',label:'Explore the approach to individual wellbeing',url:'#/connect',keywords:'ayurveda yoga therapy consultation lifestyle daily routine'},
    {title:'Vedini.stream',label:'Sacred chants and meanings',url:'https://vedini.stream/',keywords:'vedini chanting sanskrit verse meaning',external:true},
    {title:'InnerDivine',label:'Affirmations, intention, meditation',url:'https://qiprana.github.io/InnerDivine/',keywords:'affirmations inner connection meditation',external:true},
@@ -287,7 +287,7 @@
   const dialog=$('#site-search-dialog');
   const updateSearch = () => {
    const query=$('#site-search-input').value.trim().slice(0,120), q=normalize(query);
-   const matches=q?searchIndex.filter(item=>normalize(`${item.title} ${item.label} ${item.keywords}`).includes(q)):searchPages.filter(item=>['Home','Explore','Ayurvedic Nutrition','Reflections','Connect','Spaces','Today','Yoga as Dinacharya'].includes(item.title));
+   const matches=q?searchIndex.filter(item=>normalize(`${item.title} ${item.label} ${item.keywords}`).includes(q)):searchPages.filter(item=>['Home','Explore','Ayurvedic Nutrition','Reflections','Connect','Explorations','Today','Yoga as Dinacharya'].includes(item.title));
    $('#site-search-results').innerHTML=matches.length?matches.map(item=>`<a class="search-result" href="${escapeHTML(item.url)}" ${item.external?'target="_blank" rel="noopener noreferrer"':''}><span><strong>${highlight(item.title,query)}</strong><small>${highlight(item.label,query)}${item.external?' - opens original in a new tab':''}</small></span>${icon(item.external?'external':'arrow')}</a>`).join(''):'<p class="search-none">No matches. Try a topic such as Ayurveda, Yoga, rhythm or healing.</p>';
    $('#site-search-status').textContent=`${matches.length} ${q?'results':'suggestions'}`;
   };
