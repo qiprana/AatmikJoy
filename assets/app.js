@@ -73,7 +73,7 @@
     const q = normalize(query);
     const matches = articles.filter(a =>
       (selectedCategory === 'all' || a.category === selectedCategory) &&
-      normalize(a.title + ' ' + a.label + ' ' + a.prompt + ' ' + (a.source || '')).includes(q));
+      normalize(a.title + ' ' + a.label + ' ' + a.prompt + ' ' + (a.local ? '' : (a.source || ''))).includes(q));
     const originalOrder = ['what-is-aatmikjoy','health-healing','ayurveda-living','yoga-identity','understanding-consultation'];
     const originals = matches.filter(a => a.local).sort((a,b) => originalOrder.indexOf(a.id) - originalOrder.indexOf(b.id));
     const resources = matches.filter(a => !a.local);
