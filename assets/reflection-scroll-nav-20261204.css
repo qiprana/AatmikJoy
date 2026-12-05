@@ -1,4 +1,8 @@
 /* Scroll-aware TOC for standalone AatmikJoy Reflections. */
+/* Keep native fragment navigation as a safe fallback beneath the sticky header. */
+html{scroll-padding-top:125px}
+body.reflection-article .article [id]{scroll-margin-top:125px!important}
+
 body.reflection-article .toc .aj-article-toc-links{
   display:block;
 }
@@ -21,10 +25,10 @@ body.reflection-article .toc a:hover{
 }
 body.reflection-article .toc a.is-current,
 body.reflection-article .toc a[aria-current="location"]{
-  color:#2F583D!important;
-  border-left-color:#658F6B!important;
+  color:#234D33!important;
+  border-left:3px solid #527C58!important;
   font-weight:700!important;
-  background:rgba(213,232,209,.55)!important;
+  background:#DFEEDF!important;
 }
 body.reflection-article .toc a:focus-visible{
   outline:2px solid #648D69!important;
