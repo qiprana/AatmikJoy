@@ -1,0 +1,245 @@
+/* AatmikJoy Spaces — restores the original quiet product-tile treatment
+   shown in the approved screenshot. Scoped to the former Expressions page. */
+#page-products .aj-spaces-gallery{
+  background:linear-gradient(120deg,#F4F8F0 0%,#FFFCF6 50%,#F2F7EF 100%)!important;
+}
+#page-products .aj-spaces-collection{
+  box-sizing:border-box!important;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:0 auto clamp(35px,4.2vw,54px)!important;
+  padding:clamp(9px,1.7vw,20px) 0 0!important;
+}
+#page-products .aj-spaces-collection .aj-expression-collection-heading{
+  margin:0 0 clamp(18px,2.1vw,27px)!important;
+  max-width:850px!important;
+}
+#page-products .aj-spaces-collection .aj-expression-collection-heading>.eyebrow{
+  color:#967E62!important;
+  margin:0 0 7px!important;
+  font-size:10px!important;
+  letter-spacing:.14em!important;
+}
+#page-products .aj-spaces-collection .aj-expression-collection-heading h3{
+  margin:0 0 9px!important;
+  color:#31553D!important;
+  font:400 clamp(28px,2.7vw,36px)/1.23 Georgia,serif!important;
+}
+#page-products .aj-spaces-collection .aj-expression-collection-heading>p:not(.eyebrow){
+  max-width:740px!important;
+  margin:0!important;
+  color:#607562!important;
+  font:400 clamp(15px,1.4vw,18px)/1.55 Georgia,serif!important;
+}
+#page-products .aj-spaces-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:clamp(14px,1.8vw,24px)!important;
+  width:100%!important;
+  max-width:none!important;
+}
+#page-products .aj-spaces-grid--learning{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  max-width:770px!important;
+}
+#page-products a.aj-space-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  min-height:360px!important;
+  min-width:0!important;
+  padding:clamp(23px,2.3vw,30px)!important;
+  margin:0!important;
+  border:1px solid #CBDDC7!important;
+  border-radius:23px!important;
+  color:#34583E!important;
+  background:#FFFCF7!important;
+  box-shadow:0 8px 24px rgba(48,81,51,.04)!important;
+  text-decoration:none!important;
+  transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease!important;
+}
+#page-products a.aj-space-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:#9CB79C!important;
+  box-shadow:0 14px 29px rgba(48,81,51,.105)!important;
+}
+#page-products a.aj-space-card:focus-visible{
+  outline:3px solid #6B9B74!important;
+  outline-offset:3px!important;
+}
+#page-products .aj-space-card .product-icon{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:none!important;
+  width:64px!important;
+  height:64px!important;
+  margin:0 0 19px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  font:400 35px/1 Georgia,serif!important;
+  letter-spacing:0!important;
+}
+#page-products .aj-space-card .product-icon--green{background:#E3EEE1!important;color:#58845E!important}
+#page-products .aj-space-card .product-icon--coral{background:#F8E6E0!important;color:#B86E54!important}
+#page-products .aj-space-card .product-icon--gold{background:#FCEBCD!important;color:#B78846!important}
+#page-products .aj-space-card .aj-space-kind{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 8px!important;
+  color:#507A58!important;
+  font:700 11px/1.45 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+#page-products .aj-space-card h4{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 12px!important;
+  color:#31553F!important;
+  font:400 clamp(25px,2.55vw,34px)/1.19 Georgia,serif!important;
+  letter-spacing:-.024em!important;
+  overflow-wrap:break-word!important;
+}
+#page-products .aj-space-card>p{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 17px!important;
+  color:#677568!important;
+  font:400 clamp(15px,1.18vw,16px)/1.59 Georgia,serif!important;
+}
+#page-products .aj-space-card .aj-space-status{
+  display:inline-block!important;
+  flex:none!important;
+  margin:auto 0 0!important;
+  padding:6px 13px!important;
+  border:1px solid #E4D6B7!important;
+  border-radius:100px!important;
+  background:#FAF1E3!important;
+  color:#987750!important;
+  font:500 10px/1.35 Arial,sans-serif!important;
+  text-transform:uppercase!important;
+  letter-spacing:.1em!important;
+}
+#page-products .aj-space-card .aj-space-status--open{
+  background:#EAF3E8!important;
+  color:#446E50!important;
+  border-color:#CEE1CA!important;
+}
+#page-products .aj-space-card .aj-space-status--external{
+  background:#F5F0E7!important;
+  color:#8B6E51!important;
+  border-color:#E4DCCD!important;
+}
+#page-products .aj-space-card .aj-space-action{
+  display:block!important;
+  margin:16px 0 0!important;
+  padding:0!important;
+  color:#486F54!important;
+  font:500 14px/1.45 Arial,sans-serif!important;
+  letter-spacing:0!important;
+  text-decoration:none!important;
+}
+#page-products .aj-space-card:hover .aj-space-action{
+  text-decoration:underline!important;
+  text-underline-offset:5px!important;
+}
+#page-products .aj-spaces-collection.aj-ayurveda-enthusiasts{
+  margin-top:0!important;
+  border-top:1px solid #D4E1D0!important;
+  padding-top:clamp(29px,3.6vw,47px)!important;
+}
+#page-products .aj-spaces-future-note{
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(150px,.24fr) minmax(0,.76fr)!important;
+  align-items:baseline!important;
+  gap:clamp(14px,2.5vw,34px)!important;
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:0 auto clamp(15px,2vw,25px)!important;
+  padding:clamp(20px,2.6vw,30px) clamp(21px,3vw,36px)!important;
+  border:1px solid #D4E2CF!important;
+  border-radius:19px!important;
+  background:#F8FBF5!important;
+}
+#page-products .aj-spaces-future-note .eyebrow{
+  margin:0!important;
+  color:#8D775E!important;
+  font:700 10px/1.5 Arial,sans-serif!important;
+  letter-spacing:.14em!important;
+}
+#page-products .aj-spaces-future-note p{
+  margin:0!important;
+  color:#59705C!important;
+  font:400 15.5px/1.63 Georgia,serif!important;
+}
+#page-products .aj-spaces-closing{
+  margin:0 auto!important;
+  padding:15px 0 0!important;
+}
+#page-products .aj-spaces-closing img{
+  width:113px!important;
+  height:auto!important;
+}
+#page-products .aj-spaces-closing p{
+  margin:8px auto!important;
+  color:#71816F!important;
+  font:italic 15px/1.5 Georgia,serif!important;
+}
+@media(min-width:701px) and (max-width:1050px){
+  #page-products .aj-spaces-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #page-products a.aj-space-card{
+    min-height:324px!important;
+  }
+}
+@media(max-width:700px){
+  #page-products .aj-spaces-collection,
+  #page-products .aj-spaces-future-note{
+    width:calc(100% - 32px)!important;
+  }
+  #page-products .aj-spaces-collection{
+    margin-bottom:28px!important;
+    padding-top:6px!important;
+  }
+  #page-products .aj-spaces-grid,
+  #page-products .aj-spaces-grid--learning{
+    grid-template-columns:minmax(0,1fr)!important;
+    max-width:100%!important;
+    gap:13px!important;
+  }
+  #page-products a.aj-space-card{
+    min-height:0!important;
+    padding:22px!important;
+    border-radius:19px!important;
+  }
+  #page-products .aj-space-card .product-icon{
+    width:55px!important;
+    height:55px!important;
+    font-size:30px!important;
+    margin-bottom:14px!important;
+  }
+  #page-products .aj-space-card h4{
+    font-size:27px!important;
+    margin-bottom:9px!important;
+  }
+  #page-products .aj-space-card>p{
+    margin-bottom:14px!important;
+    font-size:15.5px!important;
+  }
+  #page-products .aj-space-card .aj-space-action{margin-top:13px!important}
+  #page-products .aj-spaces-future-note{
+    display:block!important;
+    padding:20px!important;
+    margin-bottom:13px!important;
+  }
+  #page-products .aj-spaces-future-note .eyebrow{display:block!important;margin-bottom:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-products a.aj-space-card{transition:none!important}
+}

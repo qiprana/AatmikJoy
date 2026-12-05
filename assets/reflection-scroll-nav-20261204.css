@@ -1,0 +1,136 @@
+/* Scroll-aware TOC for standalone AatmikJoy Reflections. */
+/* Keep native fragment navigation as a safe fallback beneath the sticky header. */
+html{scroll-padding-top:125px}
+body.reflection-article .article [id]{scroll-margin-top:125px!important}
+
+body.reflection-article .toc .aj-article-toc-links{
+  display:block;
+}
+body.reflection-article .toc a{
+  box-sizing:border-box!important;
+  position:relative!important;
+  border-left:2px solid transparent!important;
+  border-radius:0!important;
+  margin:0 0 5px!important;
+  padding:8px 9px 8px 12px!important;
+  text-decoration:none!important;
+  color:#4C6E56!important;
+  background:transparent!important;
+  line-height:1.42!important;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease!important;
+}
+body.reflection-article .toc a:hover{
+  color:#28543A!important;
+  background:rgba(211,231,207,.55)!important;
+}
+body.reflection-article .toc a.is-current,
+body.reflection-article .toc a[aria-current="location"]{
+  color:#234D33!important;
+  border-left:3px solid #527C58!important;
+  font-weight:700!important;
+  background:#DFEEDF!important;
+}
+body.reflection-article .toc a:focus-visible{
+  outline:2px solid #648D69!important;
+  outline-offset:2px!important;
+}
+body.reflection-article .aj-article-toc-toggle{
+  display:none!important;
+}
+body.reflection-article .article [id]{
+  scroll-margin-top:125px;
+}
+@media(max-width:790px){
+  body.reflection-article.has-article-toc .article-grid .toc{
+    box-sizing:border-box!important;
+    display:block!important;
+    position:fixed!important;
+    z-index:40!important;
+    top:auto!important;
+    bottom:13px!important;
+    right:13px!important;
+    left:auto!important;
+    width:min(204px,calc(100vw - 26px))!important;
+    max-width:calc(100vw - 26px)!important;
+    max-height:min(70vh,520px)!important;
+    overflow:auto!important;
+    align-self:auto!important;
+    padding:0!important;
+    margin:0!important;
+    background:rgba(253,255,249,.98)!important;
+    border:1px solid #BAD4B7!important;
+    border-radius:15px!important;
+    box-shadow:0 8px 24px rgba(38,73,42,.13)!important;
+  }
+  body.reflection-article.has-article-toc .article-grid .toc.is-open{
+    width:min(275px,calc(100vw - 26px))!important;
+  }
+  body.reflection-article.has-article-toc .toc .aj-article-toc-toggle{
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 15px!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    column-gap:10px!important;
+    width:100%!important;
+    min-height:57px!important;
+    padding:10px 14px!important;
+    margin:0!important;
+    border:0!important;
+    color:#355F43!important;
+    background:transparent!important;
+    text-align:left!important;
+    cursor:pointer!important;
+  }
+  body.reflection-article .aj-article-toc-toggle-label{
+    display:block!important;
+    margin:0 0 3px!important;
+    color:#708B71!important;
+    font:700 9px/1.35 Arial,sans-serif!important;
+    letter-spacing:.14em!important;
+  }
+  body.reflection-article .aj-article-toc-current{
+    box-sizing:border-box!important;
+    display:block!important;
+    grid-column:1!important;
+    color:#345A43!important;
+    font:600 12.5px/1.35 Georgia,serif!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+  }
+  body.reflection-article .aj-article-toc-toggle>svg{
+    grid-row:1/3!important;
+    grid-column:2!important;
+    align-self:center!important;
+    transition:transform .17s ease!important;
+  }
+  body.reflection-article .toc.is-open .aj-article-toc-toggle>svg{
+    transform:rotate(180deg)!important;
+  }
+  body.reflection-article .toc .aj-article-toc-toggle:focus-visible{
+    outline:2px solid #608F6D!important;
+    outline-offset:-3px!important;
+  }
+  body.reflection-article.has-article-toc .toc>h2{
+    display:none!important;
+  }
+  body.reflection-article.has-article-toc .toc .aj-article-toc-links{
+    display:none!important;
+    padding:2px 12px 11px!important;
+    max-height:55vh!important;
+    overflow:auto!important;
+  }
+  body.reflection-article.has-article-toc .toc.is-open .aj-article-toc-links{
+    display:block!important;
+  }
+  body.reflection-article .toc .aj-article-toc-links a{
+    font-size:13px!important;
+    margin:0 0 2px!important;
+    padding:9px 10px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.reflection-article .toc a,
+  body.reflection-article .aj-article-toc-toggle>svg{transition:none!important}
+}

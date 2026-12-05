@@ -1,0 +1,251 @@
+/* AatmikJoy Home: calmer vertical rhythm, less scrolling.
+   Scope strictly to Home. Preserve the original five chapters, nine
+   doorway links, text, colors, artwork and floating chapter navigation. */
+
+/* Keep the watercolor hero inviting, but avoid a nearly full-screen opening. */
+#page-home .home-v8-hero,
+#page-home .home-v8-hero .hero-layout{
+  min-height:clamp(318px,38vh,384px)!important;
+}
+#page-home .home-v8-hero .hero-copy.aj-centered-hero{
+  box-sizing:border-box!important;
+  padding:clamp(29px,3.1vw,43px) 18px clamp(38px,4.5vw,56px)!important;
+}
+#page-home .home-v8-hero .aj-hero-brand{
+  margin-bottom:8px!important;
+}
+#page-home .home-v8-hero .new-home-headline{
+  margin-bottom:clamp(7px,.8vw,11px)!important;
+  line-height:1.14!important;
+}
+#page-home .home-v8-hero .aj-hero-subtitle{
+  margin-bottom:5px!important;
+}
+#page-home .home-v8-hero .aj-hero-description{
+  margin:0 auto!important;
+  line-height:1.5!important;
+}
+#page-home .home-v8-hero .aj-home-waves{
+  margin-top:5px!important;
+}
+
+/* Shared rhythm: reduce outer spacing but retain breathing room for reading. */
+#page-home :is(.home-v8-intent,.home-v9-philosophy,.aj-home-everyday,.aj-home-glimpses,.aj-home-begin).aj-home-chapter{
+  box-sizing:border-box!important;
+  padding:clamp(32px,3.5vw,48px) 0!important;
+}
+#page-home .aj-home-chapter .eyebrow{
+  margin:0 0 8px!important;
+}
+#page-home .aj-home-chapter h2{
+  margin:0 0 clamp(9px,1.1vw,15px)!important;
+  font-size:clamp(32px,3.15vw,46px)!important;
+  line-height:1.18!important;
+  text-wrap:balance!important;
+}
+#page-home .home-v8-intent-layout,
+#page-home .aj-everyday-layout,
+#page-home .aj-glimpses-layout{
+  gap:clamp(25px,3.8vw,54px)!important;
+  align-items:center!important;
+}
+#page-home .home-v8-intent-heading .aj-purpose-definition{
+  max-width:495px!important;
+  font-size:clamp(17px,1.36vw,19px)!important;
+  line-height:1.6!important;
+  margin:0!important;
+}
+#page-home .home-v8-intent .home-v8-statement{
+  padding:clamp(22px,2.6vw,34px)!important;
+  border-radius:19px!important;
+}
+#page-home .home-v8-intent .home-v8-statement::before{
+  margin-bottom:14px!important;
+}
+#page-home .home-v8-intent .home-v8-purpose-quote{
+  font:400 clamp(19px,1.75vw,26px)/1.48 Georgia,serif!important;
+}
+/* The wholeness message is the longest reading chapter. Keep its full copy,
+   but use a measured paragraph rhythm rather than oversized breaks. */
+#page-home .home-v9-panel{
+  min-height:0!important;
+  padding:0!important;
+}
+#page-home .home-v9-panel p:not(.eyebrow){
+  max-width:1000px!important;
+  margin:0 0 13px!important;
+  line-height:1.61!important;
+}
+#page-home .home-v9-panel p:last-child{
+  margin-bottom:0!important;
+}
+#page-home .home-v9-panel .home-chapter-note{
+  margin:15px 0 0!important;
+  padding-left:17px!important;
+}
+/* Clear headings and body copy, closer and easier to scan. */
+#page-home .aj-everyday-copy p{
+  max-width:710px!important;
+  margin:0 0 12px!important;
+  line-height:1.61!important;
+}
+#page-home .aj-everyday-copy p:last-of-type{margin-bottom:10px!important}
+#page-home .subtle-text-link{
+  margin:7px 19px 4px 0!important;
+  padding-bottom:4px!important;
+}
+#page-home .aj-glimpses-layout>div:first-child>p:not(.eyebrow){
+  margin:0 0 11px!important;
+  line-height:1.6!important;
+}
+#page-home .aj-glimpses-mini{
+  padding:clamp(17px,2vw,27px) clamp(20px,2.5vw,33px)!important;
+  border-radius:18px!important;
+}
+#page-home .aj-glimpses-mini>div{
+  padding:11px 0!important;
+}
+#page-home .aj-glimpses-mini>div:first-child{padding-top:3px!important}
+#page-home .aj-glimpses-mini>div:last-child{padding-bottom:2px!important}
+#page-home .aj-glimpses-mini p{
+  margin:4px 0 1px!important;
+  font-size:clamp(21px,1.7vw,24px)!important;
+  line-height:1.3!important;
+}
+#page-home .aj-glimpses-mini small{
+  font-size:14px!important;
+  line-height:1.45!important;
+}
+
+/* All nine doorways remain visible. Reduce repeated card whitespace,
+   not descriptive text or the size of interactive targets. */
+#page-home .aj-home-begin.aj-home-chapter{
+  padding-top:clamp(32px,3.7vw,47px)!important;
+  padding-bottom:clamp(37px,4.4vw,57px)!important;
+}
+#page-home .aj-begin-heading{
+  margin:0 auto clamp(17px,2.1vw,25px)!important;
+}
+#page-home .aj-begin-heading h2{
+  margin-bottom:8px!important;
+}
+#page-home .aj-begin-heading>p:not(.eyebrow){
+  line-height:1.55!important;
+}
+#page-home .aj-dimension-grid{
+  gap:clamp(10px,1.15vw,14px)!important;
+}
+#page-home .aj-dimension-grid .aj-dimension{
+  min-height:0!important;
+  padding:clamp(15px,1.65vw,21px)!important;
+  border-radius:15px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension-mark{
+  width:38px!important;
+  height:38px!important;
+  flex-basis:38px!important;
+  margin-bottom:8px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension-mark svg{
+  width:22px!important;
+  height:22px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension h3{
+  font-size:clamp(20px,1.7vw,24px)!important;
+  line-height:1.2!important;
+  margin-bottom:6px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension p:not(.eyebrow){
+  margin:0 0 9px!important;
+  font-size:clamp(14px,1.12vw,15.5px)!important;
+  line-height:1.48!important;
+}
+#page-home .aj-end-note{
+  margin:clamp(15px,2vw,24px) auto 0!important;
+}
+
+/* Medium layouts keep natural stacking; no squeezed reading columns. */
+@media (min-width:651px) and (max-width:930px){
+  #page-home :is(.home-v8-intent,.home-v9-philosophy,.aj-home-everyday,.aj-home-glimpses,.aj-home-begin).aj-home-chapter{
+    padding:clamp(30px,4.4vw,39px) 0!important;
+  }
+  #page-home .home-v8-intent-layout,
+  #page-home .aj-everyday-layout,
+  #page-home .aj-glimpses-layout{
+    gap:19px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension{
+    padding:18px!important;
+  }
+}
+/* Mobile was already scan-friendly. Tighten chapter edges gently, and keep
+   the list-style nine-card layout rather than turning it into tiny tiles. */
+@media(max-width:650px){
+  #page-home .home-v8-hero,
+  #page-home .home-v8-hero .hero-layout{
+    min-height:310px!important;
+  }
+  #page-home .home-v8-hero .hero-copy.aj-centered-hero{
+    padding:31px 14px 38px!important;
+  }
+  #page-home .home-v8-hero .new-home-headline{
+    font-size:clamp(31px,7.55vw,43px)!important;
+  }
+  #page-home :is(.home-v8-intent,.home-v9-philosophy,.aj-home-everyday,.aj-home-glimpses,.aj-home-begin).aj-home-chapter{
+    padding:30px 0!important;
+  }
+  #page-home .aj-home-chapter h2{
+    font-size:clamp(30px,7vw,40px)!important;
+    margin:0 0 10px!important;
+  }
+  #page-home .home-v8-intent-layout,
+  #page-home .aj-everyday-layout,
+  #page-home .aj-glimpses-layout{
+    gap:17px!important;
+  }
+  #page-home .home-v8-intent .home-v8-statement{
+    padding:19px 21px!important;
+  }
+  #page-home .home-v8-intent .home-v8-purpose-quote{
+    font-size:18px!important;
+    line-height:1.57!important;
+  }
+  #page-home .home-v9-panel p:not(.eyebrow),
+  #page-home .aj-everyday-copy p{
+    margin-bottom:10px!important;
+    line-height:1.58!important;
+  }
+  #page-home .aj-glimpses-mini{
+    padding:13px 20px!important;
+  }
+  #page-home .aj-glimpses-mini>div{padding:10px 0!important}
+  #page-home .aj-home-begin.aj-home-chapter{
+    padding:29px 0 39px!important;
+  }
+  #page-home .aj-dimension-grid{
+    gap:9px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension{
+    min-height:0!important;
+    grid-template-columns:38px minmax(0,1fr)!important;
+    padding:12px 14px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension-mark{
+    width:36px!important;
+    height:36px!important;
+    flex-basis:36px!important;
+    margin:0!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension h3{
+    font-size:clamp(18px,5vw,22px)!important;
+    margin:0 0 4px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension p:not(.eyebrow){
+    font-size:14px!important;
+    line-height:1.43!important;
+    margin:0 0 6px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .aj-dimension-grid .aj-dimension{transition:none!important}
+}

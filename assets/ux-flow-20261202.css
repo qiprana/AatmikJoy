@@ -1,0 +1,426 @@
+/* AatmikJoy UX refinement — compact choices, clear pathways, discreet page navigation.
+   Preview 2026-12-02. Loaded after all earlier stylesheets. */
+
+/* Nine everyday doorway cards: retain the full set, reduce scanning and scroll effort. */
+#page-home .aj-home-begin.aj-home-chapter{
+  padding:clamp(38px,4.5vw,64px) 0 clamp(46px,5vw,73px)!important;
+}
+#page-home .aj-begin-heading{
+  max-width:810px!important;
+  margin:0 auto clamp(20px,2.7vw,32px)!important;
+}
+#page-home .aj-begin-heading h2{
+  margin-bottom:10px!important;
+}
+#page-home .aj-begin-heading p{
+  max-width:710px!important;
+  margin:0 auto!important;
+  font-size:clamp(16px,1.5vw,19px)!important;
+  line-height:1.55!important;
+}
+#page-home .aj-dimension-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(11px,1.4vw,17px)!important;
+}
+#page-home .aj-dimension-grid .aj-dimension{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:0!important;
+  padding:clamp(18px,2vw,24px)!important;
+  border-radius:17px!important;
+  box-shadow:0 5px 15px rgba(41,77,49,.025)!important;
+  transition:border-color .17s ease,transform .17s ease,box-shadow .17s ease!important;
+}
+#page-home .aj-dimension-grid .aj-dimension:hover{
+  border-color:#A9C5A8!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 10px 22px rgba(41,77,49,.075)!important;
+}
+#page-home .aj-dimension-grid .aj-dimension:focus-visible{
+  outline:2px solid #54855D!important;
+  outline-offset:3px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension-mark{
+  width:43px!important;
+  height:43px!important;
+  margin:0 0 12px!important;
+  flex:0 0 43px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension-mark svg{
+  width:24px!important;
+  height:24px!important;
+}
+#page-home .aj-dimension-grid .aj-dimension h3{
+  font:400 clamp(21px,1.95vw,26px)/1.22 Georgia,"Times New Roman",serif!important;
+  margin:0 0 7px!important;
+  color:#30553C!important;
+  text-wrap:balance;
+}
+#page-home .aj-dimension-grid .aj-dimension p:not(.eyebrow){
+  font:400 clamp(14.5px,1.18vw,16px)/1.48 Georgia,"Times New Roman",serif!important;
+  margin:0 0 12px!important;
+  color:#556E59!important;
+}
+#page-home .aj-dimension-grid .aj-card-open{
+  margin-top:auto!important;
+  font:600 12.5px/1.45 Arial,Helvetica,sans-serif!important;
+  color:#4C8260!important;
+}
+#page-home .aj-end-note{
+  margin:clamp(20px,3vw,30px) auto 0!important;
+  max-width:730px!important;
+}
+/* Shorter introduction on the consultation section; a warm invitation without booking claims. */
+#page-connect .aj-consultations-intro .aj-consultation-invitation{
+  margin:0 0 12px!important;
+  font:italic 400 clamp(19px,1.9vw,25px)/1.42 Georgia,serif!important;
+  color:#A87451!important;
+}
+#page-connect .aj-consultations-intro h2{
+  font-size:clamp(33px,3.6vw,48px)!important;
+  margin:9px 0 11px!important;
+}
+/* Shared page chapter switcher: only expands on request.
+   No numbers, connected-dot timeline, or large persistent panel. */
+.aj-section-guide{
+  box-sizing:border-box!important;
+  position:fixed!important;
+  top:52%!important;
+  right:clamp(10px,1.3vw,22px)!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  display:none!important;
+  z-index:46!important;
+  width:min(182px,calc(100vw - 24px))!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid rgba(161,189,156,.42)!important;
+  border-radius:13px!important;
+  background:rgba(255,254,251,.97)!important;
+  box-shadow:0 6px 23px rgba(40,77,49,.09)!important;
+  backdrop-filter:blur(10px)!important;
+  overflow:hidden!important;
+}
+.aj-section-guide.is-visible{display:block!important}
+.aj-section-guide.is-open{
+  width:min(244px,calc(100vw - 24px))!important;
+}
+.aj-section-guide-toggle{
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:56px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  padding:9px 13px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  text-align:left!important;
+  color:#32563D!important;
+  cursor:pointer!important;
+}
+.aj-section-guide-toggle:hover{background:rgba(225,239,221,.35)!important}
+.aj-section-guide-toggle:focus-visible,
+.aj-section-guide-items button:focus-visible{
+  outline:2px solid #588865!important;
+  outline-offset:-3px!important;
+}
+.aj-guide-text{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:3px!important;
+  min-width:0!important;
+}
+.aj-guide-eyebrow{
+  display:block!important;
+  font:700 9px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  color:#997A5D!important;
+}
+.aj-guide-current{
+  display:block!important;
+  font:500 14px/1.22 Georgia,"Times New Roman",serif!important;
+  white-space:normal!important;
+  color:#315640!important;
+  overflow-wrap:anywhere;
+}
+.aj-section-guide-toggle svg{
+  flex:0 0 15px!important;
+  width:15px!important;
+  height:15px!important;
+  color:#688B69!important;
+  transition:transform .18s ease!important;
+}
+.aj-section-guide.is-open .aj-section-guide-toggle svg{transform:rotate(180deg)!important}
+.aj-section-guide-inner{
+  display:none!important;
+  border-top:1px solid rgba(169,195,168,.34)!important;
+  max-height:min(58vh,385px)!important;
+  overflow-y:auto!important;
+  padding:10px!important;
+  background:#FFFEFA!important;
+}
+.aj-section-guide.is-open .aj-section-guide-inner{display:block!important}
+.aj-guide-prompt{
+  font:700 10px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  color:#90785E!important;
+  margin:2px 5px 6px!important;
+}
+.aj-section-guide-items{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+}
+.aj-section-guide-items button{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:38px!important;
+  padding:8px 10px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:7px!important;
+  color:#597060!important;
+  text-align:left!important;
+  font:400 14px/1.4 Georgia,"Times New Roman",serif!important;
+  cursor:pointer!important;
+  white-space:normal!important;
+}
+.aj-section-guide-items button:hover,
+.aj-section-guide-items button.is-current{
+  background:#EDF5E9!important;
+  color:#2B5339!important;
+  font-weight:600!important;
+}
+.aj-section-guide-items button.is-current{
+  box-shadow:inset 2px 0 0 #86A886!important;
+}
+/* Keep an offset for direct deep links and keyboard focus. */
+#page-explore [id^="explore-"],
+#page-connect [id^="connect-"],
+#page-reflections [id^="reflections-"],
+#page-products [id^="expression-"],
+#page-today [id^="today-"]{
+  scroll-margin-top:125px;
+}
+@media(max-width:1080px){
+  #page-home .aj-dimension-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:660px){
+  #page-home .aj-home-begin.aj-home-chapter{padding:29px 0 41px!important}
+  #page-home .aj-begin-heading{margin:0 auto 18px!important}
+  #page-home .aj-dimension-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  /* List-like cards let visitors scan all nine without excessive scrolling. */
+  #page-home .aj-dimension-grid .aj-dimension{
+    display:grid!important;
+    grid-template-columns:38px minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:start!important;
+    column-gap:13px!important;
+    padding:14px 15px!important;
+    border-radius:13px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension-mark{
+    grid-column:1!important;
+    grid-row:1 / span 3!important;
+    width:38px!important;
+    height:38px!important;
+    flex:0 0 38px!important;
+    margin:1px 0 0!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension-mark svg{
+    width:21px!important;
+    height:21px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension h3{
+    grid-column:2!important;
+    font:400 clamp(19px,5.05vw,22px)/1.24 Georgia,serif!important;
+    margin:0 0 4px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension p:not(.eyebrow){
+    grid-column:2!important;
+    font:400 14px/1.45 Georgia,serif!important;
+    margin:0 0 7px!important;
+  }
+  #page-home .aj-dimension-grid .aj-dimension .aj-card-open{
+    grid-column:2!important;
+    margin:0!important;
+    font-size:12px!important;
+  }
+  .aj-section-guide{
+    top:auto!important;
+    bottom:12px!important;
+    right:10px!important;
+    transform:none!important;
+    width:min(168px,calc(100vw - 20px))!important;
+    border-radius:12px!important;
+  }
+  .aj-section-guide-toggle{
+    min-height:49px!important;
+    padding:8px 12px!important;
+  }
+  .aj-section-guide.is-open{width:min(246px,calc(100vw - 20px))!important}
+  .aj-section-guide-items button{min-height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .aj-section-guide-toggle svg,.aj-dimension-grid .aj-dimension{
+    transition:none!important;
+  }
+}
+
+/* Shared visual system: Home and page guides are the same floating control.
+   Keep the Home look, position at the right-hand center on larger screens. */
+#page-home .aj-home-quicknav,
+.aj-section-guide{
+  top:50%!important;
+  bottom:auto!important;
+  right:clamp(14px,2.6vw,42px)!important;
+  left:auto!important;
+  transform:translateY(-50%)!important;
+  width:min(240px,calc(100vw - 28px))!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid rgba(137,166,136,.32)!important;
+  border-radius:15px!important;
+  background:rgba(255,254,250,.97)!important;
+  box-shadow:0 7px 25px rgba(45,72,46,.10)!important;
+  backdrop-filter:blur(12px)!important;
+  overflow:hidden!important;
+}
+.aj-section-guide.is-open{
+  width:min(240px,calc(100vw - 28px))!important;
+}
+#page-home .aj-home-nav-toggle,
+.aj-section-guide .aj-section-guide-toggle{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:12px!important;
+  row-gap:3px!important;
+  width:100%!important;
+  min-height:63px!important;
+  padding:11px 15px!important;
+  background:transparent!important;
+  color:#345B42!important;
+  text-align:left!important;
+  border:0!important;
+}
+.aj-section-guide .aj-guide-text{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  display:grid!important;
+  grid-template-rows:auto auto!important;
+  row-gap:3px!important;
+}
+.aj-section-guide .aj-guide-eyebrow,
+#page-home .aj-chapter-overline{
+  color:#8A785E!important;
+  font:700 9px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+}
+.aj-section-guide .aj-guide-current,
+#page-home .aj-chapter-current{
+  color:#2E583C!important;
+  font:600 15px/1.2 Georgia,"Times New Roman",serif!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.aj-section-guide .aj-section-guide-toggle svg{
+  grid-column:2!important;
+  grid-row:1 / span 2!important;
+}
+.aj-section-guide .aj-section-guide-inner,
+#page-home .aj-home-quicknav-inner{
+  padding:8px 10px 12px!important;
+  border-top:1px solid rgba(142,178,143,.22)!important;
+  background:#FFFEFA!important;
+  max-height:min(55vh,380px)!important;
+}
+.aj-section-guide .aj-guide-prompt,
+#page-home .aj-home-quicknav-label{
+  margin:0 5px 8px!important;
+  color:#97795B!important;
+  font:700 10px/1.4 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+}
+.aj-section-guide .aj-section-guide-items{
+  gap:2px!important;
+}
+.aj-section-guide .aj-section-guide-items button,
+#page-home .aj-home-quicknav-links button{
+  min-height:40px!important;
+  padding:8px 9px!important;
+  border-radius:8px!important;
+  font:400 14px/1.36 Georgia,"Times New Roman",serif!important;
+  color:#53705A!important;
+  box-shadow:none!important;
+}
+.aj-section-guide .aj-section-guide-items button.is-current,
+.aj-section-guide .aj-section-guide-items button:hover,
+#page-home .aj-home-quicknav-links button.is-current,
+#page-home .aj-home-quicknav-links button:hover{
+  color:#28513A!important;
+  background:#EEF6E9!important;
+  font-weight:600!important;
+  box-shadow:none!important;
+}
+#page-connect .aj-consultations-intro p.aj-consultation-invitation{
+  margin:0 0 12px!important;
+  font:italic 400 clamp(19px,1.9vw,25px)/1.42 Georgia,serif!important;
+  color:#A87451!important;
+}
+#page-connect .aj-consultations-intro p:not(.eyebrow):not(.aj-consultation-status):not(.aj-consultation-invitation){
+  margin:0 0 13px!important;
+  line-height:1.62!important;
+}
+#page-connect .aj-consultations-questions>p{
+  margin-bottom:13px!important;
+}
+#page-connect .aj-consultations-questions>div{
+  padding:16px 0!important;
+}
+#page-connect .aj-consultations-questions>div h3{
+  margin:0 0 4px!important;
+}
+/* A floating control at screen center would obstruct mobile reading;
+   keep the identical appearance, but dock it at the lower-right on phones. */
+@media(max-width:660px){
+  #page-home .aj-home-quicknav,
+  .aj-section-guide{
+    top:auto!important;
+    bottom:12px!important;
+    right:12px!important;
+    transform:none!important;
+    width:min(216px,calc(100vw - 24px))!important;
+    border-radius:13px!important;
+  }
+  .aj-section-guide.is-open{width:min(216px,calc(100vw - 24px))!important}
+  #page-home .aj-home-nav-toggle,
+  .aj-section-guide .aj-section-guide-toggle{
+    min-height:55px!important;
+    padding:8px 12px!important;
+  }
+  #page-home .aj-chapter-current,
+  .aj-section-guide .aj-guide-current{
+    font-size:14px!important;
+  }
+  .aj-section-guide .aj-section-guide-items button,
+  #page-home .aj-home-quicknav-links button{
+    min-height:43px!important;
+  }
+}
