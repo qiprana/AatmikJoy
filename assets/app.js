@@ -46,66 +46,73 @@
    {id:'samyoga',category:'women',label:"Women's Wellbeing",title:"Samyoga for Women's Wellbeing",prompt:'Explore the shared resource on a whole-person approach to women\u2019s wellbeing.',image:'reflection-women.webp',alt:'A pink lotus opening in golden sunlight',source:'Original page on Notion',url:'https://app.notion.com/Samyoga-for-Women-s-Wellbeing-32e4aeae774f80d2ad90f51c0085d479?pvs=21'}
   ];
 
+
+  // Editorial reading room: AatmikJoy writing first; external resources below.
+  // Search and topic filters remain available without occupying the first screen.
   let selectedCategory = 'all';
-  let reflectionDisplay = 'text';
-  const reflectionPageSize = 8;
-  let reflectionsVisible = reflectionPageSize;
   const reflectionSearch = $('#reflection-search');
+  const topicSelect = $('#reflection-topic-select');
+  const searchToggle = $('#reflection-search-toggle');
+  const searchPanel = $('#reflection-search-panel');
+
+  const makeReflectionCard = (a, query) =>
+    '<a class="reflection-card" href="' + escapeHTML(a.url) + '" aria-label="Read ' + escapeHTML(a.title) + '">' +
+      '<span class="reflection-image-wrap"><img class="reflection-image" src="' + asset(a.image) + '" alt="' + escapeHTML(a.alt) + '" loading="lazy" width="640" height="292"></span>' +
+      '<div class="reflection-body"><span class="article-tag">' + highlight(a.label,query) + '</span><h2>' + highlight(a.title,query) + '</h2><p>' + highlight(a.prompt,query) + '</p>' +
+      '<span class="aj-reading-card-action">Read reflection <span aria-hidden="true">↗</span></span></div></a>';
+
+  const makeSharedResource = (a, query) =>
+    '<a class="aj-reading-resource" href="' + escapeHTML(a.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHTML(a.title) + ' (opens in a new tab)">' +
+      '<span class="aj-reading-resource-source">' + escapeHTML(a.source) + '</span>' +
+      '<h3>' + highlight(a.title,query) + '</h3>' +
+      '<p>' + highlight(a.prompt,query) + '</p>' +
+      '<span class="aj-reading-resource-action">Explore resource <span aria-hidden="true">↗</span></span></a>';
+
   const renderReflections = () => {
-   const query = reflectionSearch.value.trim().slice(0,120);
-   const q = normalize(query);
-   const matches = articles.filter(a => (selectedCategory === 'all' || a.category === selectedCategory) && normalize(`${a.title} ${a.label} ${a.prompt}`).includes(q));
-   const visibleMatches = matches.slice(0, reflectionsVisible);
-   $('#reflection-grid').dataset.cardStyle = reflectionDisplay;
-   const makeCards = items => items.map(a => `
-    <a class="reflection-card" href="${escapeHTML(a.url)}" ${a.local ? '' : 'target="_blank" rel="noopener noreferrer"'} aria-label="Read ${escapeHTML(a.title)}${a.local ? '' : ' (opens in a new tab)'}">
-     <span class="reflection-image-wrap"><img class="reflection-image" src="${asset(a.image)}" alt="${escapeHTML(a.alt)}" loading="lazy" width="640" height="292"></span>
-     <div class="reflection-body"><span class="article-tag ${a.category==='women'?'rose':''}">${highlight(a.label,query)}</span><h2>${highlight(a.title,query)}</h2><p>${highlight(a.prompt,query)}</p><span class="aj-reading-source">${a.local ? 'AatmikJoy reflection' : 'Linked resource'}</span></div>
-    </a>`).join('');
-   const topics = [
-    {category:'health',label:'Health & Healing'},
-    {category:'ayurveda',label:'Ayurveda'},
-    {category:'yoga',label:'Yoga & Inner Inquiry'},
-    {category:'women',label:"Women's Wellbeing"}
-   ];
-   const groupAllTopics = selectedCategory === 'all' && q.length === 0;
-   $('#reflection-grid').classList.toggle('is-grouped',groupAllTopics);
-   $('#reflection-grid').innerHTML = groupAllTopics
-    ? topics.map(topic => {
-       const list = visibleMatches.filter(a => a.category === topic.category);
-       if (!list.length) return '';
-       return `<div class="aj-reflection-group-title"><h3>${escapeHTML(topic.label)}</h3><span>${list.length} ${list.length===1?'reading':'readings'}</span></div>${makeCards(list)}`;
-      }).join('')
-    : makeCards(visibleMatches);
-   $('#no-reflections').hidden = matches.length !== 0;
-   const shown = visibleMatches.length;
-   $('#reflection-count').textContent = matches.length === 0 ? 'No reflections found' : shown < matches.length ? `Showing ${shown} of ${matches.length} reflections` : `${matches.length} ${matches.length===1?'reflection':'reflections'}${q?' matching your search':''}`;
-   $('#reflection-show-more').hidden = shown >= matches.length;
-   $('#clear-reflection-search').hidden = query.length === 0;
-   $$('.filter').forEach(button => {
-    const active = button.dataset.filter === selectedCategory;
-    button.classList.toggle('active',active);
-    button.setAttribute('aria-pressed',String(active));
-   });
+    const query = reflectionSearch.value.trim().slice(0,120);
+    const q = normalize(query);
+    const matches = articles.filter(a =>
+      (selectedCategory === 'all' || a.category === selectedCategory) &&
+      normalize(a.title + ' ' + a.label + ' ' + a.prompt + ' ' + (a.source || '')).includes(q));
+    const originals = matches.filter(a => a.local);
+    const resources = matches.filter(a => !a.local);
+    $('#reflection-grid').innerHTML = originals.map(a => makeReflectionCard(a,query)).join('');
+    $('#reflection-resource-grid').innerHTML = resources.map(a => makeSharedResource(a,query)).join('');
+    $('#reflections-further-reading').hidden = resources.length === 0;
+    $('#no-reflections').hidden = matches.length !== 0;
+    $('#reflection-count').textContent =
+      originals.length + ' AatmikJoy ' + (originals.length === 1 ? 'reflection' : 'reflections') +
+      ((q || selectedCategory !== 'all') ? ' · ' + resources.length + ' shared ' + (resources.length === 1 ? 'resource' : 'resources') : '');
+    $('#clear-reflection-search').hidden = !query.length;
   };
-  $$('[data-reflection-style]').forEach(button => button.addEventListener('click',() => {
-   reflectionDisplay = button.dataset.reflectionStyle;
-   $$('[data-reflection-style]').forEach(other => {
-    const active = other.dataset.reflectionStyle === reflectionDisplay;
-    other.classList.toggle('is-active',active);
-    other.setAttribute('aria-pressed',String(active));
-   });
-   $('#reflection-style-status').textContent = reflectionDisplay === 'text' ? 'Text-only reflection cards selected.' : 'Subtle imagery reflection cards selected.';
-   renderReflections();
-  }));
-  $$('.filter').forEach(button => button.addEventListener('click',() => {selectedCategory = button.dataset.filter;reflectionsVisible = reflectionPageSize;renderReflections();}));
-  reflectionSearch.addEventListener('input',() => {reflectionsVisible = reflectionPageSize;renderReflections();});
-  $('#clear-reflection-search').addEventListener('click',() => {reflectionSearch.value='';reflectionsVisible = reflectionPageSize;renderReflections();reflectionSearch.focus();});
-  $('#reset-reflections').addEventListener('click',() => {selectedCategory='all';reflectionSearch.value='';reflectionsVisible = reflectionPageSize;renderReflections();$('.filter').focus();});
-  $('#reflection-show-more').addEventListener('click',() => {
-   reflectionsVisible += reflectionPageSize;
-   renderReflections();
+
+  const setReflectionSearchOpen = (open, reset=false) => {
+    searchPanel.hidden = !open;
+    searchToggle.setAttribute('aria-expanded',String(open));
+    searchToggle.setAttribute('aria-label',open ? 'Close reflection search' : 'Search reflections');
+    searchToggle.querySelector('span').textContent = open ? 'Close search' : 'Search';
+    if (!open && reset) {reflectionSearch.value=''; renderReflections();}
+    if (open) reflectionSearch.focus();
+  };
+  searchToggle.addEventListener('click', () => {
+    const open = searchToggle.getAttribute('aria-expanded') !== 'true';
+    setReflectionSearchOpen(open,!open);
   });
+  reflectionSearch.addEventListener('input', renderReflections);
+  reflectionSearch.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {setReflectionSearchOpen(false,true);searchToggle.focus();}
+  });
+  $('#clear-reflection-search').addEventListener('click', () => {
+    reflectionSearch.value='';renderReflections();reflectionSearch.focus();
+  });
+  topicSelect.addEventListener('change', () => {
+    selectedCategory=topicSelect.value;renderReflections();
+  });
+  $('#reset-reflections').addEventListener('click', () => {
+    selectedCategory='all';topicSelect.value='all';reflectionSearch.value='';
+    setReflectionSearchOpen(false,false);renderReflections();topicSelect.focus();
+  });
+  renderReflections();
 
   $('#jump-to-request').addEventListener('click',e => { e.preventDefault(); document.getElementById('journey-content').scrollIntoView({behavior:'smooth',block:'start'}); });
   // Mobile menu: all page links remain available at small widths.
