@@ -1,0 +1,73 @@
+/* AatmikJoy preview, Home reading map experiment and Connect breathing room.
+   Keep other pages untouched. Loaded last to override legacy page-specific gutters. */
+#page-connect {--aj-contact-inset:clamp(20px,2.5vw,31px)}
+#page-connect .aj-connect-invitation-copy,
+#page-connect .aj-connect-invitation-links,
+#page-connect .aj-consultations-intro,
+#page-connect .aj-consultations-questions{min-width:0!important}
+#page-connect .aj-contact-email{overflow-wrap:anywhere!important}
+#page-connect .aj-consultations-questions>p{margin-top:0!important}
+#page-connect .aj-preparing-article-link a{color:#315d40;text-underline-offset:4px;font:600 16px/1.5 Georgia,serif}
+/* Normal, centered reading area with real margins, rather than an empty
+   300px right-hand rail that pushes the content to the edge. */
+@media (min-width:1051px) {
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout {
+   box-sizing:border-box!important;
+   width:min(1450px,calc(100% - 128px))!important;
+   max-width:1450px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+   display:grid!important;
+   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   column-gap:clamp(48px,5vw,82px)!important;
+   row-gap:25px!important;
+   align-items:start!important;
+ }
+ #page-connect .aj-connect-invitation-links {
+   width:calc(100% + var(--aj-contact-inset))!important;
+   max-width:none!important;
+   margin-left:calc(-1 * var(--aj-contact-inset))!important;
+ }
+ #page-connect .aj-consultations-questions {padding-left:0!important;}
+ #page-connect .aj-wisdom-acknowledgement,
+ #page-connect .aj-connect-preparing-layout {
+   box-sizing:border-box!important;
+   width:min(1450px,calc(100% - 128px))!important;
+   max-width:1450px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+ }
+}
+@media (min-width:931px) and (max-width:1050px) {
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout,
+ #page-connect .aj-wisdom-acknowledgement,
+ #page-connect .aj-connect-preparing-layout {
+   box-sizing:border-box!important;
+   width:calc(100% - 80px)!important;
+   max-width:900px!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+ }
+ #page-connect .aj-connect-invitation-layout,
+ #page-connect .aj-connect-consultations-layout {
+   grid-template-columns:minmax(0,1fr)!important;
+   gap:30px!important;
+ }
+ #page-connect .aj-connect-invitation-links{max-width:680px!important;margin-left:0!important}
+ #page-connect .aj-consultations-questions{padding-left:var(--aj-contact-inset)!important;max-width:680px!important}
+}
+@media (min-width:931px) {
+ /* The compact chapter switcher stays near the screen edge, not over
+    the reading column at mid-page. */
+ #page-connect .aj-section-guide {
+   position:fixed!important;
+   top:auto!important;
+   bottom:16px!important;
+   right:16px!important;
+   transform:none!important;
+   width:180px!important;
+ }
+ #page-connect .aj-section-guide.is-open{width:min(238px,calc(100vw - 32px))!important}
+}

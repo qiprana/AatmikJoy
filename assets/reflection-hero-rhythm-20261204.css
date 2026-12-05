@@ -1,0 +1,91 @@
+/* Shared Reflection article header polish. Keeps the full reading text,
+   in-article table of contents, section anchors and links unchanged. */
+body.reflection-article .hero{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  padding:clamp(28px,3.25vw,42px) 0 clamp(30px,3.4vw,45px)!important;
+  margin:0!important;
+  border:0!important;
+  background:
+    radial-gradient(ellipse 72% 96% at 13% 24%,rgba(255,223,191,.53),transparent 79%),
+    radial-gradient(ellipse 66% 94% at 91% 34%,rgba(207,234,200,.57),transparent 82%),
+    linear-gradient(115deg,#FFF9F0 0%,#FFFEF9 52%,#F0F7EB 100%)!important;
+}
+body.reflection-article .hero .wrap{
+  box-sizing:border-box!important;
+  width:min(880px,calc(100% - 40px))!important;
+  max-width:880px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  text-align:center!important;
+}
+body.reflection-article .hero .breadcrumb{
+  display:inline-block!important;
+  margin:0 auto clamp(15px,1.75vw,23px)!important;
+  font:500 13px/1.45 Arial,sans-serif!important;
+}
+body.reflection-article .hero .aj-hero-brand{
+  margin:0 auto 8px!important;
+  color:#8B795A!important;
+  font:700 10px/1.4 Arial,sans-serif!important;
+  letter-spacing:.18em!important;
+}
+body.reflection-article .hero h1{
+  max-width:850px!important;
+  margin:0 auto 9px!important;
+  color:#2E553E!important;
+  font:italic 400 clamp(36px,3.86vw,56px)/1.13 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-.026em!important;
+  text-wrap:balance!important;
+}
+body.reflection-article .hero .aj-hero-subtitle{
+  margin:0 auto 8px!important;
+  color:#936F58!important;
+  font:700 11px/1.45 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.11em!important;
+}
+body.reflection-article .hero .deck{
+  max-width:740px!important;
+  margin:0 auto!important;
+  color:#556F5B!important;
+  font:400 clamp(16px,1.37vw,18px)/1.55 Georgia,serif!important;
+}
+body.reflection-article .hero .aj-article-hero-waves{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  margin:11px auto 0!important;
+  padding:0!important;
+}
+body.reflection-article .hero .aj-article-hero-waves img{
+  width:119px!important;
+  height:auto!important;
+  margin:0 auto!important;
+}
+body.reflection-article .article-grid{
+  padding-top:clamp(20px,2.2vw,28px)!important;
+  padding-bottom:clamp(65px,7.7vw,105px)!important;
+}
+/* Do not compress body copy: long-form reading needs its own rhythm. */
+@media(max-width:700px){
+  body.reflection-article .hero{
+    padding:24px 0 30px!important;
+  }
+  body.reflection-article .hero .wrap{
+    width:calc(100% - 36px)!important;
+  }
+  body.reflection-article .hero h1{
+    font-size:clamp(33px,7.7vw,44px)!important;
+    line-height:1.16!important;
+  }
+  body.reflection-article .hero .deck{
+    font-size:15.5px!important;
+    line-height:1.51!important;
+  }
+  body.reflection-article .hero .breadcrumb{
+    margin-bottom:17px!important;
+  }
+  body.reflection-article .article-grid{
+    padding-bottom:64px!important;
+  }
+}

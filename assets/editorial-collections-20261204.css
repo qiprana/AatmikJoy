@@ -1,0 +1,442 @@
+/* AatmikJoy preview: common compact chapter navigation and two editorial collections.
+   Original artwork, writing, and links are retained. 2026-12-04. */
+
+/* One navigation interaction across the main pages.
+   Fixed at the right edge, not part of the content grid, and expandable on demand. */
+#page-home .aj-home-quicknav,
+.aj-section-guide,
+#page-connect .aj-section-guide{
+  box-sizing:border-box!important;
+  position:fixed!important;
+  top:auto!important;
+  bottom:clamp(12px,2.5vh,22px)!important;
+  left:auto!important;
+  right:clamp(12px,1.8vw,26px)!important;
+  transform:none!important;
+  width:min(188px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  min-height:0!important;
+  border:1px solid rgba(143,173,143,.46)!important;
+  border-radius:15px!important;
+  background:rgba(255,254,250,.98)!important;
+  box-shadow:0 6px 22px rgba(43,74,49,.10)!important;
+  backdrop-filter:blur(12px)!important;
+  z-index:46!important;
+  overflow:hidden!important;
+}
+#page-home .aj-home-quicknav.is-open,
+.aj-section-guide.is-open,
+#page-connect .aj-section-guide.is-open{
+  width:min(252px,calc(100vw - 24px))!important;
+}
+#page-home .aj-home-quicknav .aj-home-nav-toggle,
+.aj-section-guide .aj-section-guide-toggle{
+  box-sizing:border-box!important;
+  min-height:54px!important;
+  padding:8px 12px!important;
+}
+#page-home .aj-home-quicknav .aj-home-quicknav-inner,
+.aj-section-guide .aj-section-guide-inner{
+  max-height:min(56vh,390px)!important;
+  overflow-y:auto!important;
+}
+#page-home .aj-home-quicknav .aj-home-quicknav-links button,
+.aj-section-guide .aj-section-guide-items button{
+  box-sizing:border-box!important;
+  min-height:39px!important;
+  padding:9px 10px!important;
+  font:400 14px/1.45 Georgia,serif!important;
+  text-align:left!important;
+}
+@media(max-width:930px){
+  #page-home .aj-home-quicknav,
+  .aj-section-guide,
+  #page-connect .aj-section-guide{
+    top:auto!important;
+    bottom:12px!important;
+    left:auto!important;
+    right:12px!important;
+    transform:none!important;
+    width:min(188px,calc(100vw - 24px))!important;
+  }
+  #page-home .aj-home-quicknav.is-open,
+  .aj-section-guide.is-open,
+  #page-connect .aj-section-guide.is-open{
+    width:min(252px,calc(100vw - 24px))!important;
+  }
+}
+
+/* Reflections: one clear path from heading to search, theme filters, and readings. */
+#page-reflections .reflections-section{
+  width:calc(100% - 56px)!important;
+  max-width:1120px!important;
+}
+#page-reflections .aj-library-shell{
+  padding:clamp(22px,3.4vw,40px)!important;
+}
+#page-reflections .aj-library-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  row-gap:21px!important;
+  margin-bottom:25px!important;
+}
+#page-reflections .aj-library-heading{
+  max-width:730px!important;
+}
+#page-reflections .aj-library-heading h2{
+  font:400 clamp(29px,3.2vw,38px)/1.2 Georgia,serif!important;
+  margin:0 0 8px!important;
+}
+#page-reflections .aj-library-heading p:not(.eyebrow){
+  max-width:690px!important;
+  line-height:1.6!important;
+}
+#page-reflections .aj-library-search{
+  width:100%!important;
+  max-width:650px!important;
+}
+#page-reflections .aj-library-controls{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:18px!important;
+  padding-top:22px!important;
+  border-top:1px solid #D7E5D4!important;
+}
+#page-reflections .aj-library-controls .aj-reflection-topics{
+  width:100%!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+#page-reflections .aj-library-controls .aj-topics-caption{
+  margin-bottom:13px!important;
+  font-size:11px!important;
+}
+#page-reflections .aj-library-controls .filter-list{
+  display:flex!important;
+  align-items:stretch!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+}
+#page-reflections .aj-library-controls .filter{
+  min-height:41px!important;
+  padding:9px 15px!important;
+  white-space:normal!important;
+  border-radius:22px!important;
+  border:1px solid #D5E5D2!important;
+  background:#FFFEFB!important;
+  color:#45654D!important;
+  font:500 14px/1.3 Arial,sans-serif!important;
+  text-align:center!important;
+}
+#page-reflections .aj-library-controls .filter.active,
+#page-reflections .aj-library-controls .filter[aria-pressed="true"]{
+  background:#DDECD9!important;
+  border-color:#9DC39F!important;
+  color:#294F39!important;
+}
+#page-reflections .aj-library-controls .aj-view-picker{
+  justify-self:start!important;
+  align-self:start!important;
+  margin-top:0!important;
+  padding-top:8px!important;
+}
+#page-reflections .library-meta{
+  margin-top:22px!important;
+  padding-top:18px!important;
+}
+#page-reflections .reflection-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:clamp(19px,2.5vw,30px)!important;
+  row-gap:22px!important;
+}
+#page-reflections .aj-reflection-group-title{
+  box-sizing:border-box!important;
+  grid-column:1/-1!important;
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:10px 20px!important;
+  margin:clamp(21px,3vw,37px) 0 0!important;
+  padding:17px 0 0!important;
+  border-top:1px solid #CFDEC9!important;
+}
+#page-reflections .aj-reflection-group-title:first-child{
+  margin-top:0!important;
+  padding-top:0!important;
+  border-top:0!important;
+}
+#page-reflections .aj-reflection-group-title h3{
+  margin:0!important;
+  color:#345A40!important;
+  font:400 clamp(24px,2.3vw,30px)/1.2 Georgia,serif!important;
+}
+#page-reflections .aj-reflection-group-title span{
+  color:#6E856D!important;
+  font:600 12px/1.4 Arial,sans-serif!important;
+}
+#page-reflections .aj-reading-source{
+  display:block!important;
+  margin-top:15px!important;
+  color:#6D826B!important;
+  font:600 11px/1.4 Arial,sans-serif!important;
+  letter-spacing:.04em!important;
+  text-transform:uppercase!important;
+}
+@media(max-width:760px){
+  #page-reflections .reflections-section{
+    width:calc(100% - 28px)!important;
+  }
+  #page-reflections .aj-library-shell{
+    padding:21px 17px!important;
+    border-radius:17px!important;
+  }
+  #page-reflections .aj-library-header{gap:17px!important}
+  #page-reflections .aj-library-controls .filter-list{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  #page-reflections .aj-library-controls .filter-list .filter:first-child{
+    grid-column:1/-1!important;
+  }
+  #page-reflections .aj-library-controls .filter{
+    min-height:44px!important;
+    font-size:13px!important;
+    padding:9px 8px!important;
+  }
+  #page-reflections .reflection-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  #page-reflections .aj-reflection-group-title{
+    margin-top:20px!important;
+    padding-top:17px!important;
+  }
+}
+
+/* Expressions: two distinct audiences, not one mixed gallery of links. */
+#page-products .aj-expressions-gallery>.wrap{
+  max-width:1120px!important;
+}
+#page-products .aj-expressions-intro{
+  margin-bottom:clamp(28px,4vw,48px)!important;
+}
+#page-products .aj-expression-collection{
+  box-sizing:border-box!important;
+  margin-top:0!important;
+  margin-bottom:clamp(42px,6vw,70px)!important;
+  scroll-margin-top:120px!important;
+}
+#page-products .aj-expression-collection-heading{
+  max-width:850px!important;
+  margin:0 0 clamp(20px,2.7vw,34px)!important;
+}
+#page-products .aj-expression-collection-heading .eyebrow{
+  color:#9B795B!important;
+  font:700 11px/1.5 Arial,sans-serif!important;
+  letter-spacing:.15em!important;
+  margin:0 0 9px!important;
+}
+#page-products .aj-expression-collection-heading h3{
+  margin:0 0 11px!important;
+  color:#315840!important;
+  font:400 clamp(31px,3.5vw,43px)/1.2 Georgia,serif!important;
+}
+#page-products .aj-expression-collection-heading>p:not(.eyebrow){
+  margin:0!important;
+  max-width:760px!important;
+  color:#5B755F!important;
+  font:400 clamp(16px,1.5vw,19px)/1.62 Georgia,serif!important;
+}
+#page-products .aj-ayurveda-enthusiasts{
+  padding-top:clamp(35px,5vw,62px)!important;
+  border-top:1px solid #CADBC8!important;
+}
+#page-products .aj-ayurveda-resource-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(16px,2.5vw,28px)!important;
+}
+#page-products .aj-ayurveda-resource{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  min-height:238px!important;
+  padding:clamp(22px,2.6vw,33px)!important;
+  border:1px solid #D1E2CC!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,#F9FCF5,#FFFBF5)!important;
+  text-decoration:none!important;
+  color:inherit!important;
+  transition:border-color .15s ease,box-shadow .15s ease!important;
+}
+#page-products .aj-ayurveda-resource:hover{
+  border-color:#9DBB9B!important;
+  box-shadow:0 8px 20px rgba(51,82,53,.07)!important;
+}
+#page-products .aj-ayurveda-resource:focus-visible{
+  outline:3px solid #6F9E78!important;
+  outline-offset:3px!important;
+}
+#page-products .aj-resource-type{
+  color:#8D7758!important;
+  font:700 10px/1.5 Arial,sans-serif!important;
+  letter-spacing:.14em!important;
+}
+#page-products .aj-ayurveda-resource h4{
+  color:#31583F!important;
+  font:400 clamp(23px,2.4vw,30px)/1.24 Georgia,serif!important;
+  margin:18px 0 13px!important;
+}
+#page-products .aj-ayurveda-resource p{
+  color:#5B755F!important;
+  margin:0 0 19px!important;
+  font:400 16px/1.65 Georgia,serif!important;
+}
+#page-products .aj-resource-action{
+  margin-top:auto!important;
+  color:#315D40!important;
+  font:600 15px/1.4 Georgia,serif!important;
+  text-decoration:underline!important;
+  text-underline-offset:5px!important;
+}
+@media(max-width:750px){
+  #page-products .aj-ayurveda-resource-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #page-products .aj-ayurveda-resource{
+    min-height:0!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #page-products .aj-ayurveda-resource{transition:none!important}
+}
+
+/* Dec 4 desktop refinement: keep the approved mobile layout unchanged.
+   Make the reading room a compact discovery toolbar so readings begin sooner. */
+@media (min-width:931px){
+  #page-reflections .reflections-section{
+    padding-top:clamp(18px,2.2vw,28px)!important;
+    padding-bottom:clamp(36px,4vw,56px)!important;
+  }
+  #page-reflections .aj-library-shell{
+    padding:clamp(17px,2.2vw,24px)!important;
+    margin-bottom:clamp(12px,1.5vw,20px)!important;
+    border-radius:18px!important;
+  }
+  #page-reflections .aj-library-header{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.25fr) minmax(270px,.8fr)!important;
+    align-items:center!important;
+    gap:14px 28px!important;
+    margin-bottom:14px!important;
+  }
+  #page-reflections .aj-library-heading{max-width:none!important}
+  #page-reflections .aj-library-heading .eyebrow{
+    margin:0 0 5px!important;
+  }
+  #page-reflections .aj-library-heading h2{
+    margin:0 0 5px!important;
+    font:400 clamp(27px,2.6vw,34px)/1.16 Georgia,serif!important;
+  }
+  #page-reflections .aj-library-heading p:not(.eyebrow){
+    max-width:570px!important;
+    font-size:14px!important;
+    line-height:1.45!important;
+  }
+  #page-reflections .aj-library-search{
+    max-width:none!important;
+    width:100%!important;
+    align-self:center!important;
+  }
+  #page-reflections .aj-library-search .search-field{
+    min-height:43px!important;
+  }
+  #page-reflections .aj-library-controls{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:end!important;
+    column-gap:12px!important;
+    row-gap:8px!important;
+    padding-top:12px!important;
+  }
+  #page-reflections .aj-library-controls .aj-topics-caption{
+    margin:0 0 6px!important;
+    font-size:10px!important;
+  }
+  #page-reflections .aj-library-controls .filter-list{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+  }
+  #page-reflections .aj-library-controls .filter{
+    min-height:33px!important;
+    padding:6px 9px!important;
+    border-radius:17px!important;
+    font-size:12px!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-picker{
+    justify-self:end!important;
+    align-self:end!important;
+    padding:0!important;
+    gap:5px!important;
+    white-space:nowrap!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-label{font-size:9px!important}
+  #page-reflections .aj-library-controls .reflection-display-button{
+    min-height:31px!important;
+    padding:5px 7px!important;
+    font-size:11px!important;
+  }
+  #page-reflections .library-meta{
+    margin-top:10px!important;
+    padding:9px 0 0!important;
+    gap:6px 16px!important;
+  }
+  #page-reflections .library-meta p{font-size:12px!important}
+  #page-reflections #reflection-count{font-size:14px!important}
+  #page-reflections .reflection-grid{
+    margin-top:7px!important;
+    column-gap:18px!important;
+    row-gap:14px!important;
+  }
+  #page-reflections .aj-reflection-group-title{
+    margin:12px 0 0!important;
+    padding:10px 0 0!important;
+    gap:6px 15px!important;
+  }
+  #page-reflections .aj-reflection-group-title:first-child{
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+  #page-reflections .aj-reflection-group-title h3{
+    font-size:clamp(22px,2.1vw,26px)!important;
+  }
+  #page-reflections .aj-reflection-group-title span{font-size:11px!important}
+  #page-reflections .reflection-grid[data-card-style="text"] .reflection-body{
+    min-height:182px!important;
+    padding:22px 25px!important;
+  }
+  #page-reflections .aj-reading-source{margin-top:10px!important}
+}
+/* On narrower desktops let View sit on its own compact line rather than
+   shrinking topic buttons or causing horizontal overflow. */
+@media (min-width:931px) and (max-width:1199px){
+  #page-reflections .aj-library-header{
+    grid-template-columns:minmax(0,1fr) minmax(250px,.78fr)!important;
+    column-gap:17px!important;
+  }
+  #page-reflections .aj-library-controls{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:8px!important;
+  }
+  #page-reflections .aj-library-controls .aj-view-picker{
+    justify-self:start!important;
+  }
+}
