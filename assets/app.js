@@ -266,7 +266,7 @@
    {title:'Centering Practices',label:'Mind, body and breath',url:'#/explore/centering',keywords:'meditation breath'},
    {title:'Ayurvedic & Yogic Psychology',label:'Mind and emotional patterns',url:'#/explore/psychology',keywords:'emotions psychology'},
    {title:'Self-Enquiry & Inner Work',label:'Reflection and emotional awareness',url:'#/explore/counselling',keywords:'self enquiry self inquiry inner work reflection emotions journaling counselling'},
-   {title:'Energy Work',label:'Subtle awareness and experience',url:'#/explore/energy',keywords:'energy'},
+   {title:'Energy & Subtle Awareness',label:'Prana, Ayurveda, Yoga and gentle breath practices',url:'#/explore/energy',keywords:'energy subtle awareness prana pranamaya kosha ayurveda yoga pranayama nadi shodhana bhramari breath meditation vata pranic healing reiki'},
    {title:'Today',label:'Personal journal, emotion flush, practice timers',url:'#/today',keywords:'daily thought journal centering self-care'},
    {title:'What is AatmikJoy?',label:'Reflection - My Grandmom, My Ayurveda Teachers and An acquaintance',url:'reflections/what-is-aatmikjoy/',keywords:'inner joy stories grandmom teachers'},
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
