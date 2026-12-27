@@ -274,7 +274,7 @@
    {title:'The Voice',label:'The person and questions behind AatmikJoy',url:'#/voice',keywords:'about aatmikjoy human voice software engineer personal reflections curiosity who are we'},
    {title:'My Journey of Learning & Healing',label:'Personal healing, training, curiosity, and continuing studies',url:'#/journey',keywords:'my journey about me the voice qualifications certifications basava acupuncture footzonology svyasa yoga bharati kerala ayurveda inner mba'},
    {title:'Personalized Ayurveda & Yoga',label:'Wellbeing guidance shaped around individual needs and rhythms',url:'#/connect',keywords:'personalization customization individual lifestyle nourishment yoga breath habits rest'},
-   {title:'Initiatives',label:'Five AatmikJoy creations for learning, self-study, chanting and inner exploration',url:'#/initiatives',keywords:'initiatives innerdivine vedini ayurnada joywithin swaadhyaaya ayurveda affirmations chanting self-study'},
+   {title:'Initiatives',label:'Four AatmikJoy creations for learning, self-study, chanting and inner exploration',url:'#/initiatives',keywords:'initiatives vedini ayurnada joywithin swaadhyaaya ayurveda affirmations chanting self-study'},
    {title:'Ayurveda & Yoga as Therapy',label:'Explore the approach to individual wellbeing',url:'#/connect',keywords:'ayurveda yoga therapy consultation lifestyle daily routine'},
    {title:'Vedini.stream',label:'Sacred chants and meanings',url:'https://vedini.stream/',keywords:'vedini chanting sanskrit verse meaning',external:true},
    {title:'InnerDivine',label:'Affirmations, intention, meditation',url:'https://qiprana.github.io/InnerDivine/',keywords:'affirmations inner connection meditation',external:true},
