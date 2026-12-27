@@ -37,7 +37,6 @@
   // Short questions are editorial prompts, not claimed article quotations.
   const articles = [
    {id:'understanding-consultation',addedAt:'2026-12-03T05:16:20Z',category:'health',label:'Ayurveda & Yoga',title:'A conversation about your wellbeing',prompt:'What happens during a consultation, and how can Ayurveda and Yoga become part of everyday life?',image:'reflection-health.webp',alt:'A quiet morning with flowers and a cup',source:'Read on AatmikJoy',url:'reflections/understanding-a-consultation/',local:true},
-   {id:'what-is-aatmikjoy',addedAt:'2026-11-19T01:33:01Z',category:'health',label:'Personal Reflections',title:'What is AatmikJoy?',prompt:'What does the joy within feel like? Three encounters that keep this question alive.',image:'reflection-equanimity.webp',alt:'Quiet landscape with flowers and balanced stones',source:'Read on AatmikJoy',url:'reflections/what-is-aatmikjoy/',local:true},
    {id:'health-healing',addedAt:'2026-11-05T01:23:47Z',category:'health',label:'Health & Healing',title:'What is Health and Healing?',prompt:'What does it mean to explore health and healing as a whole-person journey?',image:'reflection-health.webp',alt:'A cup and flowers on a table in the morning light',source:'Read on AatmikJoy',url:'reflections/what-is-health-and-healing/',local:true},
    {id:'ayurveda-living',addedAt:'2026-11-19T23:18:50Z',category:'ayurveda',label:'Ayurveda',title:'Ayurveda - A Pathway to Healthy Living',prompt:'How might Ayurvedic wisdom become part of the way we approach everyday life?',image:'reflection-ayurveda.webp',alt:'A mortar, herbs and a brass vessel on a sunlit table',source:'Read on AatmikJoy',url:'reflections/ayurveda-a-pathway-to-healthy-living/',local:true},
    {id:'yoga-identity',addedAt:'2026-11-19T23:18:52Z',category:'yoga',label:'Yoga & Inner Inquiry',title:'Yoga - What Are We Identified With?',prompt:'A question to sit with: what do we take ourselves to be?',image:'reflection-yoga.webp',alt:'A person sitting quietly with a view of sunrise hills',source:'Read on AatmikJoy',url:'reflections/yoga-what-are-we-identified-with/',local:true},
@@ -161,7 +160,7 @@
 
   // In-memory demo state only. Nothing is written to storage, cookies or a URL.
   const demo = {stage:'request',name:'Alex',approved:false,requested:false,memberOpen:false,intakePart:0,complete:false};
-  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'What is AatmikJoy?',connect:'Connect',voice:'The Voice',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Initiatives',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
+  const pageTitles = {home:'The Joy of Just Being',today:'Today · My Sanctuary',explore:'Explore Wisdom',glimpses:'Reflections',connect:'Connect',voice:'The Voice',journey:'My Journey of Learning & Healing',reflections:'My Reflections',products:'Initiatives',vedini:'Vedini',bitbybit:'BitbyBit',swaadhaya:'Swaadhaya',join:'Join',member:'Member Preview'};
   let lastRoute = '';
   const focusHeading = container => {
    const heading = Array.from(container.querySelectorAll('h1,h2')).find(h => h.getClientRects().length);
@@ -182,7 +181,7 @@
    return {page:Object.hasOwn(pageTitles,page)?page:'home',sub};
   };
   const renderRoute = (initial=false) => {
-   if (window.location.hash.replace(/^#\/?/,'').split('/')[0] === 'glimpses') { window.location.replace('reflections/what-is-aatmikjoy/'); return; }
+   if (window.location.hash.replace(/^#\/?/,'').split('/')[0] === 'glimpses') { window.location.replace('#/reflections'); return; }
    if($('#site-search-dialog').open) $('#site-search-dialog').close();
    const {page,sub} = parseRoute();
    const samePage = lastRoute === page;
@@ -268,7 +267,6 @@
    {title:'Self-Enquiry & Inner Work',label:'Reflection and emotional awareness',url:'#/explore/counselling',keywords:'self enquiry self inquiry inner work reflection emotions journaling counselling'},
    {title:'Energy & Subtle Awareness',label:'Prana, Yoga, Ayurveda and subtle practices',url:'#/explore/energy',keywords:'energy subtle awareness prana pranamaya kosha ayurveda yoga nadi shodhana bhramari pranic energization technique PET vata marma points acupressure EFT tapping emotional freedom techniques reiki thetahealing theta healing meditation'},
    {title:'Today',label:'Personal journal, emotion flush, practice timers',url:'#/today',keywords:'daily thought journal centering self-care'},
-   {title:'What is AatmikJoy?',label:'Reflection - My Grandmom, My Ayurveda Teachers and An acquaintance',url:'reflections/what-is-aatmikjoy/',keywords:'inner joy stories grandmom teachers'},
    {title:'Reflections',label:'Articles and personal reflections',url:'#/reflections',keywords:'health healing writing reading'},
    {title:'What is Health and Healing?',label:'Full article on AatmikJoy',url:'reflections/what-is-health-and-healing/',keywords:'health healing balance'},
    {title:'Connect',label:'An open invitation, contact and personalized wellbeing',url:'#/connect',keywords:'contact email conversation connection personalized wellbeing ayurveda yoga'},
